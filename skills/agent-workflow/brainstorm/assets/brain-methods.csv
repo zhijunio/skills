@@ -1,0 +1,109 @@
+﻿category,technique_name,description,detail,provenance,good_for,audience,display_name
+collaborative,Yes And Building,不否定已有想法。每人以“是的，而且……”开头，在此基础上继续补充，让创意逐步累积。,,classic,novel|unstuck|planning,group,是的，而且接龙
+collaborative,Brain Writing Round Robin,每个人先静默写下想法，再把纸传给下一位。接过别人的内容后继续补充，轮流进行。,,classic,novel|feature,group,轮流传递脑写法
+collaborative,Random Stimulation,随机抽取一个词或图像，强行把它与问题联系起来，追问它能激发什么解法。,,classic,unstuck|novel,either,随机刺激
+collaborative,Role Playing,每个人扮演一位不同的利益相关者，说出这个角色对方案的期待、担忧和要求。,,classic,strategy|personal|feature,either,角色扮演
+collaborative,Ideation Relay Race,每人限时 30 秒，不停顿地补充一个想法并传给下一位，趁过度思考前让接力继续。,,playful,unstuck,group,创意接力赛
+collaborative,Idea Hot Potato,把一个点子在小组中传递。每位接手者有 10 秒修改它，再传给下一位，不能重复。,,playful,unstuck,group,点子烫手山芋
+collaborative,Steal And Upgrade,选一个你羡慕的他人想法，大声认领，再把它明显改进后交还。,,signature,novel|unstuck,group,借鉴并升级
+collaborative,Fold The Paper,每人给隐藏的图画或句子添一行，只看得到上一段。最后展开纸张，看看拼出了什么意外的整体。,,playful,unstuck|novel,group,折纸共创
+creative,What If Scenarios,每次打破一项限制，例如预算无限、事实完全相反或问题消失，再追踪由此出现的可能性。,,signature,novel|strategy|unstuck,either,假设情境法
+creative,Analogical Thinking,追问“这像什么？”，再从想到的领域借用解决问题的模式。,,signature,feature|novel|diagnosis,either,类比思考
+creative,First Principles Thinking,去除问题中的假设，回到基本事实，再从事实出发重建方案。,,classic,feature|novel|diagnosis|strategy,either,第一性原理思考
+creative,Forced Relationships,随机挑选两个无关事物，强迫它们建立联系，直到碰撞出新想法。,,signature,novel|unstuck,either,强制关联
+creative,Time Shifting,先以 20 世纪工匠的视角解决问题，再换成 2150 年殖民者的视角，发掘不同时代的限制与技巧。,,signature,novel|unstuck,either,时间穿越
+creative,Metaphor Mapping,把问题直接比作一个隐喻，充分展开这个比喻，再将各部分映射回问题以寻找启发。,,signature,novel|diagnosis,either,隐喻映射
+creative,Cross-Pollination,设想赌场、急诊室或养蜂业等完全不同的行业会如何解决问题，再改造它们的做法。,,signature,novel|feature|strategy,either,跨界借鉴
+creative,Concept Blending,把两个概念融合成一个新概念，并为融合结果命名，而不只是把两者并列。,,signature,novel,either,概念融合
+creative,Reverse Brainstorming,先想如何制造问题或让方案失败，再把每种破坏方式反转成可能的解法。,,classic,diagnosis|feature|unstuck,either,逆向头脑风暴
+creative,Sensory Exploration,用味道、气味、声音和触感等感官体验审视想法，寻找分析思维之外的角度。,,signature,novel|unstuck,either,感官探索
+deep,Five Whys,连续追问五次“为什么？”，让每个答案引出下一个问题，直到找到症状背后的根因。,,classic,diagnosis,either,五个为什么
+deep,Provocation Technique,故意提出荒诞主张，再追问“它怎样才能有用？”，提取其中隐藏的可用原则。,,classic,unstuck|novel,either,挑衅式设想
+deep,Assumption Reversal,列出问题中隐含的所有假设，把每条都反转，再基于反转后的前提重建方案。,,classic,novel|diagnosis|strategy,either,假设反转
+deep,Question Storming,只提出与问题相关的问题，不给答案，直到真正值得解决的问题浮现出来。,,classic,diagnosis|strategy|unstuck,either,问题风暴
+deep,Constraint Mapping,列出所有限制，区分真实限制和想象出来的限制，再逐项消除、绕开或转化为优势。,,signature,feature|strategy|diagnosis,either,约束梳理
+deep,Failure Analysis,剖析一个相关的失败：哪里出错、为何出错、留下什么教训，以及如何把教训用于当前问题。,,signature,diagnosis|strategy|feature,either,失败分析
+deep,Emergent Thinking,暂时停止强行寻找解法，观察系统不断产生的模式，并为正在自行形成的趋势命名。,,signature,strategy|novel,either,涌现式思考
+deep,Causal Loop Mapping,画出原因与结果之间的反馈回路，找出增强循环和调节循环，再确定最有杠杆效应的切入点。,,classic,diagnosis|strategy,either,因果回路图
+deep,Morphological Analysis,列出问题中的独立参数，为每个参数生成选项，再交叉组合，寻找尚未尝试的配置。,,classic,feature|novel|planning,either,形态分析法
+deep,Laddering,不断追问“这能带给你什么？”，直到抵达真正的底层需求，再围绕该需求重新构思。,,classic,personal|strategy|diagnosis,either,阶梯追问
+introspective_delight,Inner Child Conference,用 7 岁时的自己来回答问题：追问天真的“为什么”，追随好奇心，暂时禁止无聊的大人想法。,,signature,personal|unstuck,solo,童心会议
+introspective_delight,Shadow Work Mining,说出自己正在回避、抗拒或害怕的部分，再深入探索其中埋藏的洞见。,,signature,personal|diagnosis,solo,阴影探索
+introspective_delight,Values Archaeology,不断追问“我为什么在乎？”，直到找到支配这项选择、不可妥协的核心价值。,,signature,personal|strategy,solo,价值考古
+introspective_delight,Future Self Interview,采访 80 岁且充满智慧的自己，请对方谈谈这个问题，并记下给现在的建议。,,signature,personal,solo,未来自我访谈
+introspective_delight,Body Wisdom Dialogue,留意每个选项引发的紧张、悸动或直觉反应，用身体反馈激发想法。,,signature,personal,solo,倾听身体信号
+introspective_delight,Permission Giving,明确写下一张许可书，允许自己思考被禁止或看似不可能的想法，然后把它说出来。,,signature,personal|unstuck,solo,给自己许可
+introspective_delight,Secret Wish Confession,说出自己难以启齿、却真心想要的东西，再构思一个尊重这份愿望的方案。,,signature,personal,solo,坦白隐秘愿望
+introspective_delight,Mood Weather Report,描述此刻内心的天气，如迷雾、风暴或晴天，让当前情绪氛围引导创意。,,signature,personal|unstuck,solo,情绪天气预报
+structured,SCAMPER Method,从七个角度改造想法：替代、组合、调整、修改、转作他用、删除和反转。,,classic,feature|novel,either,SCAMPER 创意提问法
+structured,Six Thinking Hats,每次只用一种视角审视问题：事实、感受、好处、风险、新点子和流程。,,classic,strategy|diagnosis|planning|personal,either,六顶思考帽
+structured,Decision Tree Mapping,画出每个决策点及其分支，沿每条路径追踪可能结果和风险。,,signature,planning|strategy|diagnosis,either,决策树映射
+structured,Solution Matrix,把问题变量与解法放入矩阵，为每个交叉项评分，寻找最佳组合和空白机会。,,signature,feature|planning,either,解决方案矩阵
+structured,Trait Transfer,找出某个无关成功案例的关键特质，再把这些优势移植到当前问题中。,,signature,novel|feature,either,特质迁移
+structured,Lotus Blossom,把主题放在九宫格中心，填满周围八格。再把每个外围想法分别放到新九宫格中心继续展开。,,classic,feature|planning|novel,either,莲花绽放法
+structured,Worst Possible Idea,故意提出尽可能糟糕的方案，再逐一反转，看看它们提醒我们怎样做才对。,,classic,unstuck|novel,either,最糟糕的点子
+structured,Disney Method,让想法依次经过三个房间：梦想家畅想一切，现实派规划实现方式，批评者找出问题。,,classic,feature|strategy|planning,either,迪士尼创意法
+structured,Starbursting,只用谁、什么、哪里、何时、为什么、如何来追问想法。先穷尽问题，再开始回答。,,classic,feature|planning|diagnosis,either,星爆提问法
+structured,Mind Mapping,从中心主题向外分支，让每个节点继续生成子节点。跟随联想展开，不急着收束。,,classic,planning|novel|feature,either,思维导图
+structured,Crazy 8s,八分钟写出八个想法，每格一个，不做编辑。用速度压过内心的批评声。,,classic,feature|novel|unstuck,either,疯狂八分钟
+theatrical,Time Travel Talk Show,主持一档访谈节目，采访过去、现在和未来的自己，从每个时期获取建议。,,playful,novel|personal,either,时空访谈秀
+theatrical,Alien Anthropologist,把自己想象成困惑的外星人，研究这个问题并说出其中奇怪、武断或荒谬之处。,,playful,diagnosis|unstuck|strategy,either,外星人类学家
+theatrical,Dream Fusion Laboratory,先说出不可能实现的幻想方案，再从结果倒推如何一步步让它接近现实。,,signature,novel|unstuck,either,幻想方案逆向推演
+theatrical,Emotion Orchestra,分别由愤怒、喜悦、恐惧、希望等情绪带领一轮构思，再协调它们相互冲突的想法。,,playful,personal|strategy,either,情绪交响乐
+theatrical,Parallel Universe Cafe,改写现实的一条基本规则，如物理规律、经济规则或社会规范，再在新规则下解决问题。,,playful,novel|unstuck,either,平行宇宙咖啡馆
+theatrical,Persona Journey,化身为一种典型角色，用它的视角解决问题，并记录这个角色看到了哪些你平时忽略的东西。,,signature,feature|strategy,either,角色化身法
+theatrical,Devil's Advocate Courtroom,模拟一场审判：起诉想法、为它辩护，最后由陪审团裁决。每个角色都充分入戏。,,signature,strategy|diagnosis,group,魔鬼代言人法庭
+wild,Chaos Engineering,主动设想方案可能失败的所有方式，再只用经受住破坏的部分重建方案。,,signature,feature|diagnosis|strategy,either,混沌工程
+wild,Guerrilla Gardening Ideas,把方案放到最意想不到的地方，任它悄悄生长，直到出人意料地显现。,,playful,strategy|unstuck,either,创意播种
+wild,Pirate Code Brainstorm,从任何地方拿来最好的部分，不拘一格地重新混搭，留下有用的东西继续前进。,,playful,novel|unstuck,either,海盗守则式构思
+wild,Zombie Apocalypse Planning,假设社会刚刚崩溃，只留下没有电力、规则和后援也能存活的方案部分。,,playful,feature|strategy|unstuck,either,僵尸末日规划
+wild,Drunk History Retelling,假装喝了三杯酒，用不设防、无术语的方式讲出问题最直接、最简单的本质。,,playful,unstuck|diagnosis,either,微醺式讲述
+wild,Anti-Solution,先构思如何把问题变得更糟，再把每种破坏行为反转为修复办法。,,signature,diagnosis|unstuck,either,反向解法
+wild,Elemental Forces,让火、水、土、风分别用自己的方式塑造想法，看看哪些部分经得起考验。,,playful,novel|unstuck,either,四大元素
+biomimetic,Nature's Solutions,找出已经解决类似问题的生物，再把它的机制借鉴到设计中。,,signature,feature|novel,either,自然界的解法
+biomimetic,Ecosystem Thinking,把问题看成生态系统：谁依赖谁、谁与谁合作、什么会衰退、哪里存在空缺。,,signature,strategy|diagnosis,either,生态系统思维
+biomimetic,Evolutionary Pressure,生成许多粗糙变体，用严苛规则筛选，让幸存者交叉演化，反复迭代直到适应环境。,,signature,feature|novel,either,进化压力
+biomimetic,Predator & Prey,为想法选定一个威胁，再设计动物可能演化出的防御、伪装或逃生方式。,,signature,strategy|feature,either,捕食者与猎物
+biomimetic,Metamorphosis Stages,让想法依次经历卵、幼体、蛹和成体，在每个生命阶段都采用截然不同的形态与目的。,,signature,novel|strategy,either,蜕变阶段
+biomimetic,Swarm Logic,不预设总体方案。为每个个体设定简单的局部规则，让秩序自下而上涌现。,,signature,feature|strategy,either,群体智能
+quantum,Observer Effect,思考观察、测量或发布这个想法的行为，如何改变你试图捕捉的事物本身。,,signature,strategy|diagnosis,either,观察者效应
+quantum,Entanglement Thinking,把问题中相距很远的两个部分配成一对，假设改变其中一个会立即改变另一个，以此找出隐藏关联。,,signature,diagnosis|strategy,either,纠缠思维
+quantum,Superposition Collapse,让相互竞争的方案同时保持可能，再找出一个能让它们收敛为唯一胜者的约束。,,signature,strategy|diagnosis,either,叠加态坍缩
+quantum,Relativity Frame Shift,从截然不同的观察者立场重新审视想法，如操作速度最慢的用户、竞争对手或未来的自己，观察哪些判断会随视角改变。,,signature,strategy|novel,either,相对论视角切换
+quantum,Field Lines,把目标视为带电体，描绘促使每个利益相关者靠近或远离目标的无形力量。,,signature,strategy,either,目标力场分析
+quantum,Quantum Tunneling,假设想法可以直接穿过“不可能”的屏障，而不必绕路。思考屏障另一侧是什么，以及如何低成本抵达。,,signature,unstuck|novel,either,量子隧穿
+cultural,Indigenous Wisdom,设想原住民族或传统知识体系会如何处理问题。指出具体文化，并借鉴其长期积累的解题经验。,,signature,personal|strategy|novel,either,原住民智慧
+cultural,Fusion Cuisine,选取两个无关文化，强行融合它们的做法，寻找任何一方单独都想不到的混合方案。,,signature,novel,either,融合料理
+cultural,Ritual Innovation,把方案重新设计成一场仪式：定义参与者跨越的门槛、完成的动作和经历的转变。,,signature,novel|personal,either,仪式化创新
+cultural,Mythic Frameworks,把问题映射到一个神话中，找出原型人物和相似故事，让故事结构启发解决路径。,,signature,strategy|personal|novel,either,神话框架
+cultural,Proverb Mining,收集不同文化中与主题相关的谚语，再选出最挑战自身假设的一条，用它构思方案。,,signature,personal|strategy,either,谚语寻宝
+cultural,Ancestor Council,邀请三位来自不同传统的祖先或长者，分别评议想法，再协调彼此的分歧。,,signature,personal|strategy,either,祖辈智囊团
+cultural,Trickster's Gambit,借用郊狼、阿南西或洛基等诡计者形象，通过变通、反转或打破惯例来解决问题。,,playful,unstuck|strategy,either,诡计者策略
+absurdist,Villain's Monologue,把问题讲成邪恶主谋得意宣讲计划的独白，让这套计划暴露真正的解法。,,playful,diagnosis|strategy|unstuck,either,反派独白
+absurdist,Explain It to a Golden Retriever,把想法讲给一只兴奋的狗听。它只关心零食、球和午睡。保留能让它听懂的部分。,,playful,unstuck|diagnosis|feature,either,讲给金毛犬听
+absurdist,Infomercial at 3AM,把半成品想法包装成深夜电视购物节目，不断喊“等等，还有更多！”，直到功能点冒出来。,,playful,strategy|novel,either,凌晨三点电视购物
+absurdist,Drunk Uncle at Thanksgiving,让家里最直言不讳的亲戚尽情吐槽这个问题，再从大胆、离谱的看法中寻找隐藏的事实。,,playful,unstuck|diagnosis,either,感恩节饭桌上的醉酒亲戚
+absurdist,Cursed Genie,许下一个愿望，再让恶意精灵用最符合字面、却会酿成灾难的方式实现它，然后逐个堵住漏洞。,,playful,diagnosis|feature,either,恶意精灵许愿法
+absurdist,Three Rounds of Stupid,第一轮提出荒诞想法，第二轮让它们更加荒诞，第三轮找出最可笑想法里藏着的严肃内核。,,playful,unstuck|novel,either,三轮荒诞构思
+constraint,Kill the Crown Jewel,删掉最受喜爱、最引以为傲的功能，再重新设计整个方案，证明没有它也能成功。,,signature,feature|strategy|unstuck,either,移除王牌功能
+constraint,1000x Budget,假设资金、时间和人手都无限，先设计一个夸张版本，再从中挑出现实中也能借鉴的点子。,,signature,novel|strategy,either,千倍资源设想
+constraint,Ship in 60 Minutes,假设一小时后就要发布，只能用手边已有的东西。明确哪些内容要删减、模拟或借用。,,signature,feature|planning|unstuck,either,一小时上线挑战
+constraint,The $0 Mandate,实现目标时不花一分钱。不买工具、不招聘、不投广告，只借助人脉、互助和现有资源。,,signature,planning|strategy|feature,either,零预算挑战
+constraint,One Feature Only,只能保留一项能力，其余全部删除。选定这项能力，再把它做到极致。,,signature,feature|strategy,either,只留一个功能
+constraint,Crank the Dial to 11,选一个维度并把它夸张到离谱的程度，如最快、最大、最便宜或最奇怪，看看会打开什么可能。,,signature,novel|unstuck,either,把一个维度推到极致
+constraint,Constraint Roulette,每轮抽取一项严苛限制，如不能用屏幕、团队减半或只剩一天。在新限制下重新构思，留下能存活的想法。,,signature,unstuck|feature,either,限制条件轮盘
+speculative_future,Time Horizon Ladder,分别为一年后、十年后和一百年后设计方案，观察每个阶段有什么保留、失效或变得荒谬。,,signature,strategy|planning|novel,either,时间跨度阶梯
+speculative_future,Post-Scarcity Test,假设核心限制因素（资金、能源、时间或注意力）都无限且免费，看看方案会变成什么。,,signature,novel|strategy,either,资源无限假设
+speculative_future,Utopia vs Dystopia Split-Screen,把同一个未来写成两种版本：一份是万事顺利的宣传册，一份是事情彻底失控的新闻标题。,,signature,strategy|diagnosis,either,乌托邦与反乌托邦双版本
+speculative_future,Sci-Fi Artifact From the Future,描述一个在该想法已经成功的世界中出现的实物、广告或新闻片段，再从它倒推方案如何实现。,,signature,novel|feature,either,来自未来的科幻遗物
+speculative_future,Emerging Tech Collision,让想法与前沿技术强行结合，如通用人工智能、聚变、脑机接口或基因编辑，看看会诞生什么。,,signature,novel|feature|strategy,either,新兴技术碰撞
+speculative_future,What-If-The-World-Changed Card Flip,抽取一个世界巨变设定（如没有隐私、人口减半或寿命延长至两百年），再按新世界重新设计方案。,,signature,novel|unstuck,either,世界巨变情境卡
+speculative_future,Future Anthropologist Dig,设想 2200 年的学者挖出你的想法作为遗物。他们会据此如何判断我们？又会发现什么取代了它？,,signature,strategy|novel,either,未来考古推演
+structured,How Might We,先把问题改写成一组“我们如何才能……”的机会问题，再针对最有力的问题构思。,,classic,feature|novel|strategy|diagnosis,either,HMW 机会提问法
+structured,Job to Be Done,追问用户想借助这项服务完成什么任务，再围绕底层任务构思，而不是围绕想当然的功能。,,classic,feature|strategy|novel,either,待完成任务（JTBD）
+structured,Empathy Map,绘制用户面对问题时所说、所想、所做和所感，再从每个象限挖掘未满足的需求。,,classic,feature|personal,either,共情地图
+structured,Backcasting,先生动描绘目标实现后的未来，再从那里一步步倒推，找出最先要采取的行动。,,classic,strategy|planning|novel,either,回溯规划
+deep,TRIZ Contradiction,说清核心矛盾：改善一项指标为何会让另一项变差。再构思如何同时改善两者，而不必互相取舍。,,classic,feature|novel|diagnosis,either,TRIZ 矛盾分析
+deep,Fishbone Diagram,把问题画在鱼骨图的鱼头处，为人员、流程、工具和环境等原因类别添加分支，再逐项寻找促成因素。,,classic,diagnosis,either,鱼骨图
+deep,Build on What Works,找出目前已经奏效的部分及其原因，再构思如何放大和延伸，而不是只修补故障。,,classic,personal|strategy,either,放大有效之处
+speculative_future,Scenario Cross,选出两个影响重大的未知因素，将它们交叉组合成四种未来，再找出在四种情景下都可行的行动。,,classic,strategy|planning,either,情景交叉法

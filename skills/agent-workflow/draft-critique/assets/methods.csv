@@ -1,0 +1,49 @@
+num,direction,method_name,description,form,tier,aliases
+1,wrong,批评与改进,找出应保留的长处和需要修正的弱点。,先用两行说明长处，再逐条列出弱点和对应改法。,more,Critique and Refine
+2,wrong,边界情况排查,试过空值、零、最大值和格式错误等容易被正常流程忽略的极端输入。,列出边界输入和草稿对各输入的处理，标记失败情况。,core,Edge Case Sweep; 边界条件排查; Boundary & Edge Case Sweep
+3,wrong,失效模式分析,检查每个部分如何失效，以及失效会牵连什么。,每个组件一行，写明失效方式、影响、检测方式和预防措施。,core,Failure Mode Analysis
+4,wrong,一致性检查,重述草稿中的主张，找出内部矛盾或数字不一致之处。,逐对列出冲突主张，并说明该保留哪条及原因。,core,Consistency Check
+5,missing,利益相关者视角,让每位受草稿影响的人说出方案需要为自己考虑什么。,用几行该利益相关者自己的口吻说出诉求，再定位草稿中应补足的内容。,core,Stakeholder Lens; 干系人视角; Stakeholder Round Table; Stakeholder Lens Rotation
+6,missing,二阶思考,沿着每一项直接后果追问它会进一步引发什么。,逐项写出行动、一阶影响、后续影响和应对方式。,core,Second-Order Thinking
+7,missing,假设审计,列出所有假设并评估，检验其中最薄弱的几项。,用表格标明各假设的可信度和影响，再深入检验最薄弱的三项。,core,Assumption Audit
+8,missing,专家小组,请不同领域的专家各自审读，彼此看不到对方的意见。,用某位专家的口吻说明看到了什么、有何顾虑及对应改法，并定位草稿位置。,core,Expert Panel; Expert Panel Review
+9,missing,六顶思考帽,依次切换事实、感受、审慎、乐观、创意和流程视角。,写六个短节，每顶帽子一节。,more,Six Thinking Hats
+10,premise,第一性原理分析,逐一移除假设，从已知为真的事实重建方案。,写出移除的假设、剩下的事实及从中重建的做法。,core,First Principles Analysis
+11,premise,五个为什么,连续追问原因，直到找到可解释表面症状的根因。,列出五层为什么，最后给出根因和由此需要改变的内容。,more,5 Whys; 5 Whys Deep Dive
+12,future,反向推演,先问什么会使方案必然失败，再逐项规避。,写出使方案失败的条件，再写草稿需要如何规避每项条件。,more,Inversion Analysis
+13,premise,质疑问题本身,追问当前表述的问题是否就是真正要解决的问题。,给出原问题、更贴切的问题，以及草稿改为解决它时会是什么样子。,core,Question the Question; Reframe the Question
+14,premise,抽象层级调整,向上一层问为什么，再向下一层问怎么做，确定合适层级。,分别从高一层和低一层重述草稿，并指出它适合放在哪个层级。,core,Abstraction Laddering
+15,simplify,减法审查,检查移除内容是否能改善草稿，挑战遇事就添加的习惯。,逐条写出可移除内容及其得失，再给出精简后的草稿。,core,Subtraction; 做减法
+16,simplify,奥卡姆剃刀,找出能够完成任务的最简单版本。,列出候选版本，指出其中足以完成任务的最简版本。,more,Occam's Razor; Occam's Razor StandardsDemoApplication
+17,simplify,按读者调整,让深度和细节与目标读者的需要匹配。,写明读者及其需要，逐处指出信息过多或不足的段落。,core,Adjust for Audience; Expand or Contract for Audience
+18,simplify,费曼技巧,尝试用简单语言讲清楚，标出每个解释卡住的位置。,面向聪明的十二岁读者解释草稿，把每处讲不通的地方标为缺口。,core,Feynman Technique
+19,simplify,问题分解,把整体拆成可独立解决的部分。,列出各独立部分、重新组合的顺序，以及草稿原有拆分的差异。,core,Problem Decomposition
+20,future,事前验尸,假设方案已经失败，推演失败的原因。,站在失败之后写出经过：按顺序说明出了什么问题，以及草稿中哪些内容使之容易发生。,core,Pre-mortem Analysis; 事前复盘; 失败预演; pre-mortem; premortem
+21,future,事后回顾推演,假设方案已经奏效，从未来回看当初的投入。,站在成功一年后，说明什么起了作用、什么无关紧要、草稿对哪些无用事项花了力气。,core,Hindsight Reflection
+22,future,级联故障推演,在假想场景中让一处失效，沿依赖关系追踪故障如何扩散。,描述一个故障及传播路径，指出放大因素和单点，并给出相应的加固方向。,core,Cascading Failure Simulation; Chaos Monkey Scenarios
+23,future,假如情景推演,把草稿放进它未规划过的情境。,给出三个未规划的场景，并说明方案在每个场景中的表现。,core,What If Scenarios; 假如分析
+24,other-side,强化反方论证,先构建最强版本的反方论证，再回应。,以最有说服力的反方支持者口吻论证，说明经得起检验的部分。,core,Steelmanning; 最强反方
+25,other-side,红队审视,站在对手立场审视草稿，识别需要加固的地方。,以对手视角依次列出针对方案的风险论证，并给出相应防护或设计改进。,core,Red Team; 红队; Red Team vs Blue Team
+26,other-side,魔鬼代言人,集中论证反对方案的理由，重点挑战最薄弱之处。,充分展开反对意见，明确指出草稿最弱的一点。,more,Devil's Advocate; Challenge from Critical Perspective
+27,other-side,苏格拉底式提问,连续追问，直到草稿无法回答。,列出连续的问题，逐个用草稿回答，直到遇到答不出的一个问题。,core,Socratic Questioning
+28,wrong,解释推理过程,展示从前提到结论的每一步，找出推不出来的地方。,逐步写出推理，并把每一步标为已知、推断或仅有主张。,core,Explain Reasoning
+29,wrong,多视角代码评审,请不同评审理念的读者审查同一份代码。,以一种评审理念写出该读者的发现，逐条定位到代码并附改法。,more,Code Review Gauntlet
+30,wrong,性能专家小组,让数据库、前端和运维专家分别找出可能的瓶颈。,按重要性列出某位专家在本层怀疑的瓶颈，逐项给出草稿中的证据和改法。,more,Performance Profiler Panel
+31,wrong,来源三角验证,一条主张要由三种独立证据支撑才站得住。,逐条列出主张和草稿给出的证据类型，评定可信度，并列出只依赖一种证据的主张。,more,Source Triangulation
+32,premise,加权方案比较矩阵,用带权重的标准给选项打分。,列出选项、标准和得分，再写出矩阵导出的建议。,more,Comparative Analysis Matrix
+33,wrong,地图与现实对照,检查模型或图示在哪些地方偏离真实系统。,逐点列出表达与现实的差异，并判断该相信哪一方。,more,Map Is Not the Territory
+34,missing,德尔菲法,独立给出估算和理由，交给主持者合并比较。,列出一位估算者的数字及各自依据，并指出与草稿自身数字的差异。,more,Delphi Method
+35,missing,用户焦点小组,让目标用户对产品方案作出反应。,以一位用户自己的口吻写出会用什么、对什么反感，以及什么会改变其看法。,more,User Focus Group; User Persona Focus Group
+36,missing,跨职能取舍讨论,从产品、工程和设计等职能视角审视共同的取舍。,写出一个职能的约束、能接受和无法接受的取舍，以及对草稿提出的改动。,more,Cross-Functional War Room
+37,premise,形态分析,列出各项参数及其选项，找出尚未尝试的组合。,先写参数和选项矩阵，再列值得探索的未尝试组合。,more,Morphological Analysis
+38,premise,思维树,独立走完几条推理路径，再逐条判断。,写出各条路径及其结论、对各路径的判断和最终选择。,more,Tree of Thoughts
+39,premise,SCAMPER 方法,依次考虑替换、组合、改编、修改、挪作他用、消除和反转。,每个视角一行，说明它会改变什么。,more,SCAMPER Method; SCAMPER
+40,premise,类比映射,借用其他领域已经解决的类似问题的结构。,写出类比领域、对应关系及其对草稿的启发。,more,Analogy Mapping
+41,premise,逆向推演,从目标状态出发，倒推走到那里的路径。,描述目标状态、倒推步骤、正向路径，以及与草稿的差异。,more,Reverse Engineering
+42,premise,注入约束,加入一个硬约束，观察它迫使方案作出什么改变。,写出新增约束、它迫使发生的变化，以及解除约束后仍然成立的部分。,more,Constraint Injection
+43,premise,架构决策记录,先比较方案及取舍，再明确决策和理由。,写出备选方案、取舍、决定、理由，以及草稿的选择或陈述理由在哪些地方有差异。,more,Architecture Decision Record; ADR; Architecture Decision Records
+44,future,识别潜在风险,按类别梳理哪里可能出问题。,按类别列出风险，每项附上缓解措施。,more,Identify Potential Risks
+47,other-side,辩论,让各方单独提出完整立场，交给主持者权衡。,用一方的最强论证反驳草稿立场，并写出它会迫使草稿作出的改动。,more,Debate; Debate Club Showdown
+48,other-side,投资路演,向关注护城河和数字的投资人推介草稿。,写出路演内容、投资人最难的问题，以及草稿能回答和答不了的部分。,more,Investor Pitch; Shark Tank Pitch
+49,other-side,论文答辩,向关注点各异的评审委员会为草稿辩护。,列出各委员的质疑、对应答辩和所需改变。,more,Thesis Defense; Thesis Defense Simulation
+50,other-side,安全审计角色,从攻击者、防御者和审计员的威胁视角审视草稿。,列出风险与薄弱点、防护措施及合规缺口。,more,Security Audit Personas

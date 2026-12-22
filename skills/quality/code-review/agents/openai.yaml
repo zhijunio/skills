@@ -1,0 +1,6 @@
+interface:
+  display_name: "代码评审"
+  short_description: "按风险选择主审自检或独立复核，报告可验证的问题和覆盖范围"
+  default_prompt: "使用 $code-review 按实际影响选择审查力度，核实变更行为、测试和风险，给出有证据的结论。"
+policy:
+  allow_implicit_invocation: true

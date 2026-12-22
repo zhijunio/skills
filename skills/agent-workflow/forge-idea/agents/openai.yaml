@@ -1,0 +1,6 @@
+interface:
+  display_name: "锻造想法"
+  short_description: "追问并用多视角压力测试想法，直到可行动、否定或澄清"
+  default_prompt: "用 $forge-idea 和我一起压力测试这个想法，直到它足够扎实、被否定或更清楚。"
+policy:
+  allow_implicit_invocation: true

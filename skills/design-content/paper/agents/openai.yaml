@@ -1,0 +1,4 @@
+interface:
+  display_name: "Paper"
+  short_description: "Design in Paper, edit components and export code via MCP"
+  default_prompt: "Use $paper to inspect the target Paper design, reuse its components and tokens, and verify the requested changes on the canvas."

@@ -1,0 +1,6 @@
+interface:
+  display_name: "深度研究"
+  short_description: "围绕产品、技术或代码库决策开展有来源依据的深度研究"
+  default_prompt: "使用 $deep-recon 围绕该问题收集并核验证据。"
+policy:
+  allow_implicit_invocation: false

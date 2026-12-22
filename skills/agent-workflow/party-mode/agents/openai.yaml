@@ -1,0 +1,6 @@
+interface:
+  display_name: "圆桌会议"
+  short_description: "让多个角色互相回应、争论并共同推进问题"
+  default_prompt: "使用 $party-mode --mode subagent 组织一场多角色圆桌会议，让角色彼此回应而不是分别提交报告。"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,6 @@
+interface:
+  display_name: "技术设计"
+  short_description: "根据已确认需求和项目现状，给出最简可行方案与验收条件"
+  default_prompt: "使用 $technical-design 结合项目现状给出最简可行方案和验收条件，仅在有实际风险时展开说明。"
+policy:
+  allow_implicit_invocation: true

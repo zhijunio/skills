@@ -1,0 +1,4 @@
+interface:
+  display_name: "Effect"
+  short_description: "Build consistent Effect v4 applications"
+  default_prompt: "Use $effect to build, review, migrate, or debug this application with consistent Effect v4 usage, thin external adapters, and the full capability index."

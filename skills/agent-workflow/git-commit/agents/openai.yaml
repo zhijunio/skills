@@ -1,0 +1,6 @@
+interface:
+  display_name: "Git 提交"
+  short_description: "分析 Git 暂存差异并拟定符合 Conventional Commits 的提交消息"
+  default_prompt: "使用 $git-commit 分析当前暂存差异并拟定 Conventional Commit 消息。"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Grilling"
+  short_description: "按决策前沿分轮访谈，为每个问题提供推荐答案、理由和选择项"
+  default_prompt: "用 $grilling 按轮次探索这个问题，并为每项提供推荐答案。"
+policy:
+  allow_implicit_invocation: true

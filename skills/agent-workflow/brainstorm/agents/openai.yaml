@@ -1,0 +1,4 @@
+interface:
+  display_name: "Brainstorm"
+  short_description: "Clarify needs and explore options read-only"
+  default_prompt: "Use $brainstorm to clarify this idea or compare options without changing the codebase."
