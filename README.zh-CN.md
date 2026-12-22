@@ -5,7 +5,7 @@
 [![README coverage](https://img.shields.io/badge/README%20coverage-138%2F138-16a34a)](#技能)
 [![License](https://img.shields.io/github/license/zhijunio/skills)](LICENSE)
 
-[English](README.md) | 简体中文
+[English](README.md) | [简体中文](README.zh-CN.md)
 
 这是一个按分类组织的 Agent 技能集合。默认文档语言为英文。每个技能都包含一个中文 README，用于说明技能作用、适用场景、使用方法和示例。
 

@@ -5,11 +5,11 @@
 [![README coverage](https://img.shields.io/badge/README%20coverage-138%2F138-16a34a)](#skills)
 [![License](https://img.shields.io/github/license/zhijunio/skills)](LICENSE)
 
-Harness-neutral agent skills for development workflows. The collection is grouped by category, and every skill includes a Chinese README with its purpose, use cases, invocation, and examples.
+[English](README.md) | [简体中文](README.zh-CN.md)
 
-These are plain skill folders grouped by category. Each skill lives at `skills/<category>/<skill-name>/`, has a `SKILL.md` entrypoint, and may include focused references, scripts, assets, or product-specific metadata. The skill instructions are written to be usable across agent harnesses instead of depending on one tool.
+This is a collection of agent skills organized by category. English is the default documentation language. Each skill includes a Chinese README that explains its purpose, use cases, how to use it, and examples.
 
-English is the default documentation language. Read the [Chinese overview](README.zh-CN.md) for a Chinese introduction and usage guide.
+The repository contains 138 skills in 10 categories. Each skill lives under `skills/<category>/<skill-name>/` and uses `SKILL.md` as its entrypoint.
 
 
 ## Quick start
