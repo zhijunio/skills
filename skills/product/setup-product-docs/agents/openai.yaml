@@ -1,0 +1,4 @@
+interface:
+  display_name: "Set Up Product Docs"
+  short_description: "Create project, customer, competitor, or copy guides"
+  default_prompt: "Use $setup-product-docs to draft PROJECT.md from the repository and my product brief."
