@@ -1,6 +1,12 @@
 ---
 name: redis
-description: "Build, review, debug, tune, secure, or operate Redis and Valkey from TypeScript with current docs. Covers Redis 8.10 (Redis Open Source, RSALv2/SSPLv1/AGPLv3) and Valkey 9.1 (BSD-3), clients Bun.redis (RedisClient), ioredis 6, node-redis 6 (redis/@redis/client createClient), iovalkey, Valkey GLIDE (GlideClient, Batch), and Upstash REST (@upstash/redis, @upstash/ratelimit), with a client-choice table. Use for data-structure choice (strings, hashes, lists, sets, sorted sets, streams, JSON, bitmaps, HyperLogLog, vector sets, hash-field TTL HEXPIRE/HGETEX/HSETEX), key naming and TTL discipline, cache-aside, stampede protection, stale-while-revalidate, invalidation, client-side caching (CLIENT TRACKING), rate limiting (fixed/sliding window, token bucket, INCREX, Lua), distributed locks (SET NX PX, DELEX/DELIFEQ, fencing tokens, Redlock caveats), idempotency keys, sessions, leaderboards, pub/sub vs streams and consumer groups (XREADGROUP, XAUTOCLAIM, XACK, IDMP), pipelining, MULTI/EXEC/WATCH, EVAL, Redis Functions (FCALL), SCAN vs KEYS, big-key and hot-key diagnosis (HOTKEYS), latency troubleshooting, maxmemory eviction (LRU/LFU/LRM), RDB/AOF, replication, Sentinel, Cluster hash tags, ACLs, TLS, serverless connection management, and a production checklist."
+description: >-
+  Build, debug, secure, or operate Redis and Valkey from TypeScript. Use for
+  client selection, keys, TTLs, data structures, cache invalidation, rate limits,
+  distributed locks, sessions, Pub/Sub, streams, transactions, and Lua. Cover
+  latency, hot keys, eviction, persistence, replication, Sentinel, Cluster, ACLs,
+  and TLS. Clients include Bun.redis, ioredis, node-redis, Valkey GLIDE, and
+  Upstash.
 ---
 
 # Redis and Valkey (TypeScript)

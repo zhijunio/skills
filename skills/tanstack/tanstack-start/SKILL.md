@@ -1,11 +1,23 @@
 ---
 name: tanstack-start
-description: "Build, review, debug, configure, migrate, or plan TanStack Start React applications (RC, 1.168.x) with current docs. Use for TanStack Start, @tanstack/react-start, file-based routing, route colocation (-components/-hooks/-lib beside routes), feature modules (src/modules reusable code), pathless layouts, TanStack Router integration, Vite/Rsbuild setup, SSR, streaming, server functions, server routes, middleware, loaders, TanStack Query integration (setupRouterSsrQueryIntegration, queryClient.query), environment variables, sessions/auth, deployment, hosting, production checklists, and Next.js migrations."
+description: "Build, review, debug, configure, migrate, or plan TanStack Start React applications (RC, 1.168.x) with current docs. Use for TanStack Start, @tanstack/react-start, file-based routing, route colocation (-components/-hooks/-lib beside routes), feature modules (src/modules reusable code), pathless layouts, TanStack Router integration, Vite/Rsbuild setup, SSR, streaming, server functions, server routes, middleware, loaders, TanStack Query integration (setupRouterSsrQueryIntegration, queryClient.query), environment variables, sessions/auth, deployment, hosting, production checklists, and Next.js migrations. Use the optional architecture guide only on request for file routes, page folders, and feature ownership."
 ---
 
 # TanStack Start
 
 Use this skill when the work touches TanStack Start or `@tanstack/react-start`.
+
+## Architecture on request
+
+Only use the [architecture guide](references/architecture.md) when the user explicitly requests architecture work or this layout.
+For ordinary tasks, skip this section. Follow existing project rules unless the user requests a migration.
+For a review, report differences and proposed changes without editing files.
+
+- Check [layout](references/tree.md), [rules](references/rules.md), [examples](references/examples.md), and the [checklist](references/checklist.md).
+- Read only the extensions that match the project.
+  - [Better Auth client](references/with-better-auth-client.md), [client authorization](references/with-client-authorization.md), [Effect](references/with-effect.md), [env](references/with-env.md).
+  - [generated API client](references/with-generated-api-client.md), [route gates](references/with-route-gates.md), [TanStack Form](references/with-tanstack-form.md), [TanStack Query](references/with-tanstack-query.md).
+  - [UI package](references/with-ui-package.md), [Vitest](references/with-vitest.md).
 
 ## Workflow
 

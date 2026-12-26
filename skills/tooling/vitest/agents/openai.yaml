@@ -1,4 +1,4 @@
 interface:
   display_name: "Vitest"
-  short_description: "Vitest 5 testing, mocks, coverage, browser"
-  default_prompt: "Use $vitest for this Vitest test, config, mock, coverage, or browser-mode work with current Vitest documentation and the full usage guide."
+  short_description: "Vitest development and architecture reviews"
+  default_prompt: "Use $vitest to review the Vitest architecture for test layout, workspace projects, fixtures, and scripts."

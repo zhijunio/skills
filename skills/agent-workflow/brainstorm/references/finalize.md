@@ -1,39 +1,36 @@
 # Close and Deliver
 
-Use this guide when the user wants to stop or the topic has enough evidence.
+Follow the [output contract](../SKILL.md#output-contract). Use only the parts
+that serve the user's request. In user-led sessions, keep the user's priorities
+and identify any suggestions you added. Leave unresolved choices open.
 
-## Summary
+## Match the result to the request
 
-1. Review the goal, current state, constraints, and representative ideas. In
-   facilitator and partner modes, let the user identify themes, connections,
-   and valuable directions first. In partner mode, label ideas by author. In
-   autonomous mode, perform this review yourself.
-2. Surface overlooked connections. One round may resolve a conflict from another
-   round, or several different ideas may combine into one direction. Focus on
-   existing ideas and important tradeoffs. Separate user decisions, assistant
-   recommendations, assumptions, and open questions.
+- **Requirements.** Name the affected user, the problem, and the expected change.
+  State scope and exclusions. Show a typical scenario and an observable success
+  condition. Add a failure case when it changes the required behavior.
+- **Ideas.** Group distinct directions by the need they address. Show what each
+  makes possible and any important limitation. Preserve authorship in joint work.
+- **Comparison.** Lead with the recommendation if requested. Give the deciding
+  tradeoff, the strongest objection, and what could reverse the choice.
+- **Investigation.** Answer the factual question. Link key claims to files,
+  lines, or sources. Identify any remaining gap and how to check it.
 
-Use the [Summary and Delivery](../SKILL.md#summary-and-delivery) rules for
-software requirements.
+## Requested artifacts
 
-## Artifacts
+Deliver in chat unless the user explicitly requests a file. For roundtable outputs, follow [roundtables](roundtable.md) and its storage rules instead. Create
+`docs/brainstorm/` only for that request. Use a short filename based on the topic.
+For a pressure test, follow [session storage](session.md) for HTML and updates to existing sessions. Never save a transcript.
 
-Default delivery stays in chat. Do not save a round-by-round transcript. Create
-an artifact only when the user explicitly requests one.
+- **HTML review** at `docs/brainstorm/<topic>-brainstorm.html`. Include key
+  ideas, tradeoffs, and the chosen direction if known. Inline styles and scripts
+  so the page works offline.
+- **Intent document** at `docs/brainstorm/<topic>-intent.md`. Record the goal,
+  scope, confirmed decisions, assumptions, and items to verify.
+- **Other formats** only on explicit request, such as a one-page brief or slides.
 
-- **HTML review:** `docs/brainstorm/<topic>-brainstorm.html`. Show the topic,
-  key ideas, discoveries, tradeoffs, and final direction. Inline the styles and
-  scripts so the page opens offline.
-- **Intent document:** `docs/brainstorm/<topic>-intent.md`. Record the chosen
-  direction, key discoveries, assumptions, and items to verify.
-- **Other formats:** Create a proposal, one-page brief, task list, or slide deck
-  when it matches the user’s stated goal.
+For authorized parallel work, give each agent the confirmed conclusions and
+its assigned output. Otherwise create the requested files directly.
 
-For parallel artifact generation, pass confirmed conclusions and requested
-content to subagents when available. Otherwise create the artifact directly.
-Create `docs/brainstorm/` only when a requested artifact needs it.
-
-## Follow-up
-
-Report the actual output path. You may suggest a new exploration round. Do not
-start design, planning, or implementation automatically.
+Report only paths you actually wrote. Saving a file leaves the session read-only.
+Do not start design, planning, or implementation automatically.

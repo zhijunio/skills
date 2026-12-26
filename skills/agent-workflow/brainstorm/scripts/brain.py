@@ -4,8 +4,8 @@
 # ///
 """按需查询 CSV 技法库，或生成可离线使用的选择器。
 
-categories 查看类别及数量。list --category 按类别查询，list --all 列出全部。
-show 读取指定技法及其可选详情。random 按类别抽取。html --out 生成页面。
+categories 查看类别及数量。list 和 random 支持按类别、目标和参与方式筛选。
+list --all 列出全部。show 读取指定技法及其可选详情。html --out 生成页面。
 用 --extra 合并 JSON 技法，用 --json 获取结构化结果。
 """
 
@@ -24,8 +24,7 @@ FIELDS = ("category", "technique_name", "description", "detail", "provenance", "
 # Optional columns beyond the original four — absent in older CSVs and in --extra
 # overlays, so always read through .get/setdefault. `provenance` (classic|signature|
 # playful) drives the "Proven & Professional" lead group; `good_for` (a |-separated
-# list of goal tags) drives the browse page's goal filter; `audience` (solo|group|either)
-# is advisory.
+# list of goal tags) and `audience` (solo|group|either) support optional filters.
 
 REQUIRED_FIELDS = ("category", "technique_name", "description")
 
@@ -123,7 +122,7 @@ def validate_catalog_pair(file: Path) -> list[str]:
         errors.append(f"中英文技法库数量不同：{len(rows)} != {len(english_rows)}")
 
     for number, (row, english_row) in enumerate(zip(rows, english_rows), 2):
-        for field in ("category", "technique_name"):
+        for field in ("category", "technique_name", "good_for", "audience"):
             if row.get(field) != english_row.get(field):
                 errors.append(
                     f"中英文技法库第 {number} 行的 {field} 不一致："
@@ -157,11 +156,23 @@ def categories(rows: list[dict]) -> list[tuple[str, int]]:
     return sorted(counts.items())
 
 
-def filter_cats(rows: list[dict], cats: list[str] | None) -> list[dict]:
-    if not cats:
-        return rows
-    wanted = {c.lower() for c in cats}
-    return [r for r in rows if r["category"].lower() in wanted]
+def filter_methods(rows: list[dict], args: argparse.Namespace) -> list[dict]:
+    wanted = set(args.category or [])
+    unknown = wanted - {row["category"].casefold() for row in rows}
+    if unknown:
+        raise ValueError(f"未知类别：{', '.join(sorted(unknown))}。用 categories 查看类别。")
+    if args.good_for is not None:
+        goals = {tag for row in rows for tag in row.get("good_for", "").split("|") if tag}
+        if not goals:
+            raise ValueError("当前技法库没有目标标签，无法使用 --good-for")
+        if args.good_for not in goals:
+            raise ValueError(f"未知目标：{args.good_for}。可用目标：{', '.join(sorted(goals))}")
+    return [
+        row for row in rows
+        if (not wanted or row["category"].casefold() in wanted)
+        and (not args.good_for or args.good_for in row.get("good_for", "").split("|"))
+        and (not args.audience or row.get("audience") in (args.audience, "either"))
+    ]
 
 
 def find(rows: list[dict], names: list[str]) -> tuple[list[dict], list[str]]:
@@ -394,7 +405,7 @@ SELECTOR_TEMPLATE = r"""<!DOCTYPE html>
   section { margin:0 0 26px; }
   section > h2 { font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--c); margin:0 0 10px; border-bottom:1px solid color-mix(in srgb, var(--c) 24%, var(--line)); padding-bottom:6px; }
   section > h2 .cnt { color:color-mix(in srgb, var(--c) 45%, var(--cnt)); margin-left:6px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(360px,1fr)); gap:10px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr)); gap:10px; }
   label.tech { display:flex; gap:12px; align-items:flex-start; background:color-mix(in srgb, var(--c) 5%, var(--surface)); border:1px solid color-mix(in srgb, var(--c) 18%, var(--line)); border-radius:10px; padding:11px 13px; cursor:pointer; transition:border-color .12s, box-shadow .12s, background .12s; }
   label.tech:hover { border-color:color-mix(in srgb, var(--c) 45%, var(--surface)); }
   label.tech input { margin-top:2px; width:17px; height:17px; accent-color:var(--c); flex:none; }
@@ -415,6 +426,11 @@ SELECTOR_TEMPLATE = r"""<!DOCTYPE html>
   label.tech.invent:hover { border-color:var(--c); }
   label.tech.invent .n { color:var(--c); }
   label.tech.hidden { display:none; }
+  @media (max-width:700px), (max-height:560px) {
+    header { position:static; }
+    .hwrap, main { padding-inline:14px; }
+    .tech .ico { width:28px; height:28px; }
+  }
   footer { text-align:center; color:var(--foot); font-size:12px; padding:24px; }
 </style>
 </head>
@@ -425,7 +441,7 @@ SELECTOR_TEMPLATE = r"""<!DOCTYPE html>
     <h1>头脑风暴技法选择器</h1>
     <button id="theme" class="themebtn" type="button" aria-label="切换明暗主题" title="切换明暗主题"></button>
   </div>
-  <p class="sub">选好协作模式和技法，点击<strong>复制提示</strong>，再粘贴回对话开始。 {{TOTAL}}</p>
+  <p class="sub">选好模式后，点击<strong>复制提示</strong>，粘贴到对话中并补充主题。{{TOTAL}}</p>
 
   <div class="composer">
     <div class="grp">
@@ -439,11 +455,11 @@ SELECTOR_TEMPLATE = r"""<!DOCTYPE html>
     </div>
     <div class="grp">
       <span class="glabel">技法</span>
-      <span class="pill">已选 <b id="pickN">0</b></span>
+      <span class="pill">已选 <b id="pickN">0</b><span id="hiddenPicks"></span></span>
       <span class="step">随机抽取 <button type="button" data-step="rand" data-d="-1">&minus;</button><b id="randN">0</b><button type="button" data-step="rand" data-d="1">+</button></span>
       <span class="step">现场发明 <button type="button" data-step="inv" data-d="-1">&minus;</button><b id="invN">0</b><button type="button" data-step="inv" data-d="1">+</button></span>
       <span class="step">由助手挑选 <button type="button" data-step="ai" data-d="-1">&minus;</button><b id="aiN">0</b><button type="button" data-step="ai" data-d="1">+</button></span>
-      <span class="total" id="total">共 0 种 · 通常从 3–4 种开始</span>
+      <span class="total" id="total">共 0 种 · 可直接开始</span>
       <button id="copy" type="button">复制提示</button>
     </div>
   </div>
@@ -473,7 +489,7 @@ SELECTOR_TEMPLATE = r"""<!DOCTYPE html>
   var state = { mode: 'facilitator', rand: 0, inv: 0, ai: 0 };
   var MODE_HINTS = {
     'facilitator': '你负责发想，助手用提问和约束引导你。',
-    'partner': '你主导发想，助手接力补充，日志注明每个想法的来源。',
+    'partner': '你提出想法，助手补充建议，并区分双方的想法。',
     'autonomous': '助手完成发想并展示结果，你可以接着讨论。'
   };
   var MODE_LABELS = { facilitator: '主持', partner: '共创', autonomous: '代想' };
@@ -512,59 +528,61 @@ SELECTOR_TEMPLATE = r"""<!DOCTYPE html>
       var sec = null;
       for (var i = 0; i < sections.length; i++){ if (sections[i].dataset.cat === chip.dataset.cat){ sec = sections[i]; break; } }
       if (!sec){ return; }
-      var top = sec.getBoundingClientRect().top + window.pageYOffset - header.offsetHeight - 8;
+      var offset = getComputedStyle(header).position === 'sticky' ? header.offsetHeight : 0;
+      var top = sec.getBoundingClientRect().top + window.pageYOffset - offset - 8;
       window.scrollTo({ top: top, behavior: 'smooth' });
     });
   });
 
-  boxes.forEach(function(b){ b.addEventListener('change', update); });
-
-  // A `classic` technique appears twice (lead "Proven & Professional" group + its home
-  // category), so de-dupe checked picks by name; the lead copy carries data-lead.
-  function checkedTech(){
-    var seen = Object.create(null), out = [];
-    techBoxes.forEach(function(b){
-      if (!b.checked || seen[b.dataset.name]) { return; }
-      seen[b.dataset.name] = 1;
-      out.push(b);
+  boxes.forEach(function(b){
+    b.addEventListener('change', function(){
+      if (b.dataset.name){
+        techBoxes.forEach(function(copy){
+          if (copy.dataset.name === b.dataset.name){ copy.checked = b.checked; }
+        });
+      }
+      update();
     });
-    return out;
+  });
+
+  // Count only the home card for techniques also shown in the classic group.
+  function checkedTech(){
+    return techBoxes.filter(function(b){ return b.checked && !b.dataset.lead; });
   }
   function checkedInvent(){ return inventBoxes.filter(function(b){ return b.checked; }); }
 
   function update(){
     // rand can't exceed what the pool can supply — keep the counter honest with the draw
-    if (state.rand > randomPool().length){ state.rand = randomPool().length; }
-    $('pickN').textContent = checkedTech().length;
+    state.rand = Math.min(state.rand, randomPool().length);
+    var picks = checkedTech();
+    var hidden = picks.filter(function(b){ return b.closest('.hidden'); }).length;
+    $('pickN').textContent = picks.length;
+    $('hiddenPicks').textContent = hidden ? '（含筛选外 ' + hidden + ' 种）' : '';
     $('randN').textContent = state.rand;
     $('invN').textContent = state.inv;
     $('aiN').textContent = state.ai;
-    var total = checkedTech().length + state.rand + state.inv + checkedInvent().length + state.ai;
+    var total = picks.length + state.rand + state.inv + checkedInvent().length + state.ai;
     var t = $('total');
-    t.textContent = '共 ' + total + ' 种 · 通常从 3–4 种开始';
+    t.textContent = '共 ' + total + ' 种' + (total ? '' : ' · 可直接开始');
     t.classList.toggle('warn', total > 5);
   }
 
   // "Great for" goal filter: clicking a goal narrows visible cards to those tagged with it.
   var goalBtns = all.call(document.querySelectorAll('.goal'));
-  function activeGoals(){ return goalBtns.filter(function(b){ return b.classList.contains('on'); }).map(function(b){ return b.dataset.goal; }); }
+  function activeGoals(){ return goalBtns.filter(function(b){ return b.classList.contains('on'); }); }
   function applyFilter(){
     var act = activeGoals();
-    all.call(document.querySelectorAll('label.tech')).forEach(function(lab){
-      var inp = lab.querySelector('input');
-      if (inp.dataset.invent){ return; }  // invent cards aren't goal-tagged — always visible
+    techBoxes.forEach(function(inp){
       var good = (inp.dataset.good || '').split('|');
-      var show = !act.length || act.some(function(g){ return good.indexOf(g) >= 0; });
-      lab.classList.toggle('hidden', !show);
+      var show = !act.length || act.some(function(btn){ return good.includes(btn.dataset.goal); });
+      inp.closest('label').classList.toggle('hidden', !show);
     });
+    update();
   }
   goalBtns.forEach(function(b){ b.addEventListener('click', function(){ b.classList.toggle('on'); applyFilter(); }); });
 
   function randomPool(){
-    var picked = Object.create(null);
-    checkedTech().forEach(function(b){ picked[b.dataset.name] = 1; });
-    // draw from unchecked, non-lead copies, skipping anything already picked
-    return techBoxes.filter(function(b){ return !b.checked && !b.dataset.lead && !picked[b.dataset.name]; });
+    return techBoxes.filter(function(b){ return !b.checked && !b.dataset.lead && !b.closest('.hidden'); });
   }
 
   function sample(arr, n){
@@ -577,7 +595,9 @@ SELECTOR_TEMPLATE = r"""<!DOCTYPE html>
     var picks = checkedTech().map(function(b){ return { n: b.dataset.name, label: b.dataset.label, c: b.dataset.cat, key: b.dataset.category, d: b.dataset.desc, r: false }; });
     var rnd = sample(randomPool(), state.rand).map(function(b){ return { n: b.dataset.name, label: b.dataset.label, c: b.dataset.cat, key: b.dataset.category, d: b.dataset.desc, r: true }; });
     var techs = picks.concat(rnd);
-    var L = ['使用 $brainstorming 开始这一轮。', '', '协作模式：' + MODE_LABELS[state.mode] + ' (' + state.mode + ')'];
+    var L = ['使用 $brainstorm 开始这一轮。', '', '协作模式：' + MODE_LABELS[state.mode] + ' (' + state.mode + ')'];
+    var goals = activeGoals().map(function(btn){ return btn.textContent; });
+    if (goals.length){ L.push('探索目标：' + goals.join('、')); }
     if (techs.length){
       L.push('', '采用的技法：');
       techs.forEach(function(t, i){
@@ -824,14 +844,17 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--json", action="store_true", help="输出结构化 JSON")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("categories", help="列出类别及技法数量")
-    pl = sub.add_parser("list", help="列出技法名称和简介，需要 --category 或 --all")
-    pl.add_argument("--category", action="append", help="指定类别，可重复使用")
+    pl = sub.add_parser("list", help="按条件筛选技法，或用 --all 列出全部")
     pl.add_argument("--all", action="store_true", help="列出完整技法库")
     ps = sub.add_parser("show", help="查看指定技法的说明和详情")
     ps.add_argument("names", nargs="+")
     pr = sub.add_parser("random", help="随机抽取技法")
-    pr.add_argument("--category", action="append", help="限定类别，可重复使用")
-    pr.add_argument("-n", type=int, default=1, help="抽取数量，默认 1")
+    for parser in (pl, pr):
+        parser.add_argument("--category", action="append", type=str.casefold, help="指定类别，可重复使用")
+        parser.add_argument("--good-for", help="指定一个目标，如 diagnosis 或 feature")
+        parser.add_argument("--audience", choices=("solo", "group", "either"),
+                            help="solo 单人，group 多人，两者均包含通用技法。either 仅选通用技法")
+    pr.add_argument("-n", type=int, default=1, help="抽取数量，必须是正整数，默认 1")
     sub.add_parser("validate", help="验证技法库和离线选择器快照")
     ph = sub.add_parser("html", help="生成可离线使用的技法选择器")
     ph.add_argument("--out", help="选择器的输出文件路径")
@@ -854,15 +877,21 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "categories":
         print(fmt_categories(categories(rows), args.json))
-    elif args.cmd == "list":
-        if not args.category and not args.all:
-            print(
-                "错误：list 需要 --category 或 --all。用 categories 查看类别，或用 random 抽取。",
-
-                file=sys.stderr,
-            )
-            return 2
-        print(fmt_list(filter_cats(rows, args.category), args.json))
+    elif args.cmd in ("list", "random"):
+        if args.cmd == "list" and not (args.all or args.category or args.good_for or args.audience):
+            pl.error("请指定筛选条件，或用 --all 列出全部技法")
+        if args.cmd == "random" and args.n < 1:
+            pr.error("-n 必须是正整数")
+        try:
+            pool = filter_methods(rows, args)
+        except ValueError as error:
+            p.error(str(error))
+        if not pool:
+            print("# 没有匹配的技法", file=sys.stderr)
+            return 1
+        if args.cmd == "random":
+            pool = random.sample(pool, min(args.n, len(pool)))
+        print(fmt_list(pool, args.json))
     elif args.cmd == "show":
         found, missing = find(rows, args.names)
         for m in missing:
@@ -870,13 +899,6 @@ def main(argv: list[str] | None = None) -> int:
         if not found:
             return 1
         print(fmt_show(found, csv_dir, args.json))
-    elif args.cmd == "random":
-        pool = filter_cats(rows, args.category)
-        if not pool:
-            print("# 没有匹配的技法", file=sys.stderr)
-            return 1
-        n = max(0, min(args.n, len(pool)))  # clamp: never crash on a negative or oversized -n
-        print(fmt_list(random.sample(pool, n), args.json))
     elif args.cmd == "validate":
         errors = validate_rows(rows, args.file)
         if not args.extra:

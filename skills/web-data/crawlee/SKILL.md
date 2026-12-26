@@ -1,6 +1,11 @@
 ---
 name: crawlee
-description: "Build, review, debug, scale, migrate, or deploy Crawlee web scrapers and crawlers for Node.js/TypeScript with current docs. Use for crawlee 3.18.x (stable; 4.0 is rc) CheerioCrawler, HttpCrawler, JSDOMCrawler, LinkeDOMCrawler, PlaywrightCrawler, PuppeteerCrawler, AdaptivePlaywrightCrawler, BasicCrawler, FileDownload, createCheerioRouter/createPlaywrightRouter labels and addHandler/addDefaultHandler, enqueueLinks (strategy same-hostname/same-domain/same-origin/all, globs, regexps, exclude, transformRequestFunction), RequestQueue, RequestList, Sitemap/SitemapRequestLoader, respectRobotsTxtFile, Dataset, KeyValueStore, pushData, purge on start, CRAWLEE_STORAGE_DIR, SessionPool, Session markBad/retire, blockedStatusCodes, retryOnBlocked, ProxyConfiguration tieredProxyUrls, fingerprints, Camoufox, ImpitHttpClient/GotScrapingHttpClient browser impersonation, AutoscaledPool, maxConcurrency, maxRequestsPerMinute, sameDomainDelaySecs, maxRequestRetries, failedRequestHandler, CRAWLEE_MEMORY_MBYTES, Bun vs Node, Docker apify/actor-node-playwright images, Apify Actor SDK (Actor.init, apify push), and v3-to-v4 migration (requestManager, ServiceLocator, StorageBackend, ESM, Node 22.13+)."
+description: >-
+  Build, debug, scale, or deploy Crawlee web crawlers in Node.js and TypeScript.
+  Use for CheerioCrawler, HttpCrawler, PlaywrightCrawler, PuppeteerCrawler,
+  routing, enqueueLinks, request queues, sitemaps, robots.txt, datasets, sessions,
+  proxies, retries, and concurrency limits. Also use for storage, Docker, Apify
+  Actors, and migration from Crawlee v3 to v4.
 ---
 
 # Crawlee

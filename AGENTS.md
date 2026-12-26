@@ -8,7 +8,7 @@ Current categories:
 
 `agent-workflow`, `quality`, `frontend`, `tanstack`, `backend`, `tooling`, `web-data`, `ai-media`, `design-content`, `product`
 
-The human-facing catalog and install guide is [README.md](README.md). Keep it aligned with the 138 skill entrypoints in this repo.
+The human-facing catalog and install guide is [README.md](README.md). Keep it aligned with the 111 skill entrypoints in this repo.
 
 Only create or modify a skill when the user explicitly asks for that skill or approves the change. Preserve unrelated user changes.
 
@@ -65,13 +65,14 @@ Setups in this repo:
 
 - Keep each skill in `skills/<category>/<skill-name>/`.
 - Use lowercase letters, digits, and hyphens for category and skill directory names.
-- Require `SKILL.md` with `name` and `description` frontmatter. Existing architecture skills may also use `disable-model-invocation: true`; do not add new frontmatter keys without approval.
+- Require `SKILL.md` with `name` and `description` frontmatter. Do not add new frontmatter keys without approval.
 - Match `name` to the skill folder name.
-- Put trigger and use information in `description`.
+- Put trigger and use information in `description`. Keep the parsed description within the local validator's 1,024-character limit.
+- Load architecture guides only for explicit architecture requests.
 - Keep `SKILL.md` concise and procedural. Put detailed material in directly linked one-level `references/` files.
 - Add `scripts/` or `assets/` only when the skill uses them.
 - Keep product-specific UI metadata in `agents/openai.yaml` when useful.
-- Keep skills isolated. Do not link to or depend on another skill from a skill folder, except the existing `enforce-mantine-hooks` companion exception and the user-approved `deep-recon` to `brainstorm` routing.
+- Keep skills isolated. Do not link to or depend on another skill from a skill folder, except the user-approved `research` to `brainstorm` routing.
 - Write skill bodies for any Agent Harness. Include a plain chat or manual fallback when optional capabilities help.
 - Prefer `bun` / `bunx` in command examples. Match the target project when its package manager differs.
 - Do not add README, installation guides, changelogs, or other auxiliary docs inside individual skill folders, unless the user explicitly requests a human-facing usage guide. A skill-level `LICENSE` is allowed when bundled resources have separate licensing terms.
@@ -87,6 +88,7 @@ Setups in this repo:
 
 - Always preserve unrelated changes and use existing references, scripts, and assets.
 - Always update `README.md`, `skills-lock.json`, and this file when a change affects skill paths, names, counts, or install behavior.
+- Use `skills-lock.json` for installed dependencies. Do not list this catalog as a dependency of itself.
 - Always check frontmatter, linked paths, template markers, and `git diff --check` after changing a skill.
 - Ask first before adding a skill, changing a skill’s behavior, installing missing prerequisites, or changing the category scheme.
 - Never commit secrets, tokens, private keys, or real credentials.

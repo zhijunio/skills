@@ -1,6 +1,11 @@
 ---
 name: stripe
-description: "Build, review, debug, test, secure, or migrate Stripe payments and billing in TypeScript apps with current docs. Use for stripe-node 23.x (API version 2026-09-30.endive), apiVersion pinning and Endive/Dahlia breaking changes (ui_mode hosted_page/embedded_page/elements, payment_method_types removal, billing_cycle_anchor object), @stripe/stripe-js 10, @stripe/react-stripe-js 7, Checkout Sessions (hosted, embedded, Elements), Payment Element, PaymentIntents, SetupIntents, Customers, Products, Prices, lookup_key, Billing subscriptions (trialing, active, past_due, unpaid, incomplete, paused, canceled), proration, pause/resume, Customer Portal (billingPortal.sessions), usage-based billing (Meters, meterEvents, v2 meterEventStream), Entitlements, coupons, promotion codes, Stripe Tax, invoices, refunds, disputes, webhooks (constructEventAsync, raw body in Bun/Elysia/Hono/TanStack Start, idempotent processing, ordering, retries), thin events and event destinations (parseEventNotification, notificationHandler), idempotency keys, sk_/rk_/pk_ keys, Stripe CLI (listen, trigger, events resend), test clocks, sandboxes, Connect basics, @better-auth/stripe, and go-live or security checklists."
+description: >-
+  Build, review, test, or migrate Stripe payments and billing in TypeScript. Use
+  for stripe-node, Stripe.js, React Elements, Checkout Sessions, PaymentIntents,
+  subscriptions, proration, usage billing, Tax, invoices, refunds, disputes, and
+  Connect. Also use for webhook signatures, retries, idempotency, Stripe CLI
+  testing, Better Auth, API upgrades, and launch checks.
 ---
 
 # Stripe

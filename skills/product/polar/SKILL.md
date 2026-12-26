@@ -1,6 +1,11 @@
 ---
 name: polar
-description: "Build, review, debug, secure, or migrate Polar.sh (merchant of record) payments and billing in TypeScript apps with current docs. Use for @polar-sh/sdk 1.0 (createPolar, createPolarCore, date-versioned imports like @polar-sh/sdk/2026-10, snake_case fields, iterList, PolarClientError/PolarRateLimitError), organization access tokens and scopes, sandbox vs production (sandbox-api.polar.sh), products and prices (fixed, pay-what-you-want, free, metered, seat-based, unit-based, multi-currency), checkout links vs checkouts.create vs embedded checkout (@polar-sh/checkout), external_customer_id and external_id, Customer State (getStateExternal), customerSessions.create and the customer portal, subscription lifecycle (proration invoice/prorate/next_period/reset, cancel_at_period_end, revoke, pause/resume, trials, past_due), benefits (feature_flag, license_keys, downloadables, github_repository, discord, meter_credit, custom), usage-based billing (meters, events.ingest, external_id dedupe, credits), discounts, refunds, webhooks (webhooks.validateEvent, Standard Webhooks, webhook-id dedupe, customer.state_changed, order.paid, subscription.* events), adapters (@polar-sh/better-auth 2.1, @polar-sh/nextjs, @polar-sh/tanstack-start, @polar-sh/nuxt, deprecated express/hono/elysia/fastify/remix/sveltekit/astro), the Better Auth polar plugin (checkout, portal, usage, webhooks), the polar CLI (listen, trigger), and migrations from Stripe, Lemon Squeezy, or the pre-1.0 SDK."
+description: >-
+  Integrate, debug, secure, or migrate Polar.sh billing in TypeScript with
+  @polar-sh/sdk. Use for Polar checkout, prices, customer state, subscriptions,
+  benefits, license keys, usage meters, refunds, webhooks, and the customer
+  portal. Also use for Better Auth and framework adapters, sandbox testing, and
+  migrations to Polar from Stripe, Lemon Squeezy, or older Polar SDKs.
 ---
 
 # Polar

@@ -1,6 +1,6 @@
 ---
 name: react
-description: Build, review, debug, migrate, or plan React applications and components using current React documentation. Use for React, React DOM, hooks, JSX, Server Components, Server Functions, Actions/forms, React Compiler, hydration, rendering roots, React 19/19.3 upgrades, View Transitions, Fragment refs, browser-only rendering, Trusted Types, or questions about modern React patterns and best practices.
+description: Build, review, debug, migrate, or plan React applications and components using current React documentation. Use for React, React DOM, hooks, JSX, Server Components, Server Functions, Actions/forms, React Compiler, hydration, rendering roots, React 19/19.3 upgrades, View Transitions, Fragment refs, browser-only rendering, Trusted Types, or questions about modern React patterns and best practices. Review component boundaries, prop drilling, render isolation, and ownership of state, queries, and mutations.
 ---
 
 # React
@@ -8,6 +8,13 @@ description: Build, review, debug, migrate, or plan React applications and compo
 Use this skill to make React choices from current docs plus the local app's actual version, framework, and conventions.
 
 Snapshot: `react@19.3.0` / `react-dom@19.3.0` (released 2026-09-09; still npm `latest` on 2026-10-01). Refresh from [source-map.md](references/source-map.md) if versions differ.
+
+## Component boundaries
+
+For prop drilling, excess renders, or state and data ownership, use [component boundaries](references/component-boundaries.md).
+Check [ownership](references/ownership.md), [composition](references/composition.md), and [common mistakes](references/anti-patterns.md).
+Use [TanStack patterns](references/tanstack-patterns.md) when that stack applies.
+In a review, explain proposed changes without moving code. Preserve shared coordination and parallel loading.
 
 ## Workflow
 

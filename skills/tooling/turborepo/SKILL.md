@@ -1,6 +1,6 @@
 ---
 name: turborepo
-description: "Build, review, debug, configure, migrate, teach, or plan Turborepo 2.11 monorepos with current docs and a full usage guide. Use for turbo, create-turbo, turbo.json, turbo.jsonc, tasks dependsOn ^build, inputs outputs, deferred input hashing (jit, dependencyOutputs), task tags and --filter=tag:, envMode strict, remote cache TURBO_TOKEN TURBO_TEAM, local cache eviction (cacheMaxAge, cacheMaxSize), filters --affected, futureFlags, turbo watch, turbo query, turbo prune --production and Docker, package configurations, boundaries, generators, devEngines.packageManager, bun/pnpm/nub/aube workspaces, experimental Rust/Python/Go (Cargo, uv, go.work) toolchains, agentGuidance AGENTS.md block, Next.js Vite Vitest Playwright oxlint oxfmt task graphs, and CI."
+description: "Build, review, debug, configure, migrate, teach, or plan Turborepo 2.11 monorepos with current docs and a full usage guide. Use for turbo, create-turbo, turbo.json, turbo.jsonc, tasks dependsOn ^build, inputs outputs, deferred input hashing (jit, dependencyOutputs), task tags and --filter=tag:, envMode strict, remote cache TURBO_TOKEN TURBO_TEAM, local cache eviction (cacheMaxAge, cacheMaxSize), filters --affected, futureFlags, turbo watch, turbo query, turbo prune --production and Docker, package configurations, boundaries, generators, devEngines.packageManager, bun/pnpm/nub/aube workspaces, experimental Rust/Python/Go (Cargo, uv, go.work) toolchains, agentGuidance AGENTS.md block, Next.js Vite Vitest Playwright oxlint oxfmt task graphs, and CI. Use the optional architecture guide only on request for workspace layout, package boundaries, and root tasks."
 ---
 
 # Turborepo
@@ -8,6 +8,18 @@ description: "Build, review, debug, configure, migrate, teach, or plan Turborepo
 Use this skill when work touches Turborepo task orchestration, caching, monorepo structure, filters/affected CI, prune/Docker, watch/dev graphs, or migrations onto `turbo`.
 
 Snapshot: `turbo@2.11.6`, `create-turbo@2.11.6` (2026-10-01). Refresh from [source-map.md](references/source-map.md) if versions differ.
+
+## Architecture on request
+
+Only use the [architecture guide](references/architecture.md) when the user explicitly requests architecture work or this layout.
+For ordinary tasks, skip this section. Follow existing project rules unless the user requests a migration.
+For a review, report differences and proposed changes without editing files.
+
+- Check [layout](references/tree.md), [rules](references/rules.md), [examples](references/examples.md), and the [checklist](references/checklist.md).
+- Read only the extensions that match the project.
+  - [catalog](references/with-catalog.md), [compose local](references/with-compose-local.md), [dependency boundaries](references/with-dependency-boundaries.md), [Docker deployment](references/with-docker-deploy.md).
+  - [Effect packages](references/with-effect-packages.md), [engine nested](references/with-engine-nested.md), [env packages](references/with-env-packages.md), [Knip](references/with-knip.md).
+  - [Oxlint and Oxfmt](references/with-oxlint-oxfmt.md), [typegen](references/with-typegen.md), [Vitest workspaces](references/with-vitest-workspaces.md).
 
 ## Workflow
 

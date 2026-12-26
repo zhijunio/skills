@@ -1,6 +1,11 @@
 ---
 name: tanstack-virtual
-description: "Build, review, debug, migrate, or plan TanStack Virtual list, grid, table, and chat virtualization for React (@tanstack/react-virtual 3.14.x on @tanstack/virtual-core 3.18.x; no v4 is published). Use for useVirtualizer, useWindowVirtualizer, getScrollElement, estimateSize, measureElement, data-index, dynamic row heights, ResizeObserver, overscan, horizontal and grid virtualization (row plus column virtualizers, indexAttribute), lanes and masonry, gap, paddingStart, scrollPaddingStart, scrollMargin, sticky headers, rangeExtractor, getVirtualItems, getTotalSize, scrollToIndex, scrollToOffset, scrollToEnd, cancelScroll, anchorTo end, followOnAppend, reverse and chat lists, infinite scroll with useInfiniteQuery, TanStack Table virtualized rows and columns, SSR initialRect and initialOffset, takeSnapshot scroll restoration, isScrollingResetDelay, useFlushSync, directDomUpdates, containerRef, React 19 and React Compiler behavior, accessibility (aria-rowcount, aria-rowindex, roving focus), jsdom testing, and symptoms like jumping scroll, blank rows, wrong total height, and flicker."
+description: >-
+  Build, debug, or migrate virtualized React lists, tables, grids, and chat views
+  with TanStack Virtual (@tanstack/react-virtual). Use for useVirtualizer,
+  useWindowVirtualizer, dynamic row measurement, overscan, sticky headers,
+  infinite scrolling, chat anchoring, SSR, and scroll restoration. Diagnose blank
+  rows, jumping scroll, incorrect heights, and flicker.
 ---
 
 # TanStack Virtual

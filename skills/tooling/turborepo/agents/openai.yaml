@@ -1,4 +1,4 @@
 interface:
   display_name: "Turborepo"
-  short_description: "Turborepo 2.11 monorepo tasks, caching, and CI"
-  default_prompt: "Use $turborepo to build, review, debug, configure, or plan this Turborepo monorepo work with current documentation and the full usage guide."
+  short_description: "Turborepo development and architecture reviews"
+  default_prompt: "Use $turborepo to review the Turborepo architecture for workspace layout, package boundaries, and root tasks."

@@ -1,10 +1,22 @@
 ---
 name: learn-ui
-description: >-
-  Study a reference UI closely before building from it. Use this on your own, without being asked by name, as the first step whenever the user wants to replicate, copy, clone, recreate, match, borrow from or outdo an existing UI: "make it look like this", "build this", "something like X's navbar", "same as the screenshot", or any request to build or restyle UI that comes with a reference URL, screenshot, image, video or app. Also use for "learn-ui", "dissect this", "how did they build X", "what does this use". Measures look, layout, every state, behavior, motion, tech stack (framework, libraries, canvas, shaders) and 4× close-up details, then writes a UI spec. If the user asked for a build, build from the spec; if they only asked to learn, stop there. Skip it for new UI with no reference, routine edits to the user's own UI, and screenshots that only show a bug.
+description: "Study a reference UI or animation from a site, screenshot, app, video, or GIF before matching or rebuilding it. Measure layout, visual states, behavior, technology, transitions, timing, and easing. Use for UI breakdowns, motion analysis, and reference-based builds. Skip routine bug reports or new designs without a reference."
 ---
 
 # Learn UI
+
+## Choose the study
+
+- For a screen or component, use the UI workflow below.
+- For animation alone, follow the [motion study](references/motion-study.md) and skip the UI workflow.
+- If motion defines the UI, include the motion findings in the UI spec. Build once, only when requested.
+
+For detailed motion, use [DOM probes](references/dom-probes.md) or [frame measurements](references/frames.md).
+For flat backgrounds, [video-edges.py](scripts/video-edges.py) measures edges with ffmpeg and ffprobe.
+Check [curves](references/curves.md) and [implementation recipes](references/motion-recipes.md) as needed.
+For questions, answer in chat. If measurement tools are unavailable, state the gaps and label estimates.
+
+## UI study
 
 Goal: know a piece of UI so well that you could rebuild it exactly, or knowingly build something better. The result is a **UI spec**: anatomy, look, every state, behavior, motion, the tech under it, the smallest details, and a plan for a rebuild. What happens after the spec depends on the request. If the user asked for a build ("replicate this", "make ours look like that"), that is the go-ahead: save the spec file first (step 6), then build from it without asking again, and say which way you took: **replicate** (match it) or **reinterpret** (same job, a different and better take). If they only asked to learn or asked a question, stop at the spec.
 

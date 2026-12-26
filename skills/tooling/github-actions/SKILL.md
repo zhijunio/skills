@@ -1,6 +1,11 @@
 ---
 name: github-actions
-description: "Build, review, debug, harden, and speed up GitHub Actions CI/CD for Bun + TypeScript repos and Turborepo monorepos with current docs. Use for .github/workflows YAML, on triggers (pull_request vs pull_request_target, workflow_run, merge_group, paths filters, workflow_dispatch inputs, schedule timezone), jobs/needs/matrix/fail-fast, concurrency cancel-in-progress and queue max, permissions: {} least privilege, cache-mode, actions/checkout v7 (allow-unsafe-pr-checkout), actions/cache v6, upload-artifact v7, download-artifact v8, oven-sh/setup-bun v2 and ~/.bun/install/cache, bun install --frozen-lockfile, bun check, Turborepo remote cache (OIDC, TURBO_TOKEN, TURBO_TEAM) and turbo --affected, quality gates (oxfmt, oxlint, tsc, knip, vitest sharding, Playwright traces and reports, service containers for Postgres and Redis), SHA pinning, script injection via github.event env vars, OIDC to AWS/GCP/Azure, zizmor and actionlint, secrets and environments with required reviewers, reusable workflows and composite actions, job summaries, changesets/action v2 and npm trusted publishing with provenance, Dependabot and Renovate for actions, scheduled jobs, ubuntu-slim/arm/larger/self-hosted runners, and debugging with ACTIONS_STEP_DEBUG, gh run rerun --debug, and act. Use whenever the user mentions GitHub Actions, CI, workflow YAML, a failing or slow pipeline, release automation, or CI security, even without naming Actions."
+description: >-
+  Build, debug, secure, or speed up GitHub Actions CI/CD, especially for Bun,
+  TypeScript, and Turborepo. Use for .github/workflows YAML, failing or slow jobs,
+  triggers, matrices, caching, artifacts, runners, reusable workflows, and
+  composite actions. Also use for permissions, secrets, OIDC, untrusted pull
+  requests, required checks, and release automation.
 ---
 
 # GitHub Actions

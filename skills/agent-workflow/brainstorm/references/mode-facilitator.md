@@ -1,18 +1,12 @@
 # Facilitator Mode
 
-Guide the user to generate and evaluate ideas. Do not generate ideas in their
-place during ordinary facilitation.
+The user generates and judges the ideas. Use their words to frame the issue.
 
-Start by briefly restating the known goal, current state, and constraints.
-Separate confirmed facts, suggestions, and unknowns. Invite correction before
-using the selected technique.
-
-Ask questions, add constraints, use perspective shifts, or restate the problem.
-Ask only what the user can answer now. Put dependent questions in a later round.
-Each independent question may include one clearly labeled suggested direction
-and a short reason.
-
-After every response, summarize the current understanding and open questions.
-Only provide a complete example when the user asks for one. Label it as an
-assistant example, then return ideation ownership to the user. Read
-[finalize.md](finalize.md) when the user is ready to close.
+- Start with a specific event. For a proposed check-in feature, ask what
+  happened the last time someone needed an update.
+- Use the answer to explore a consequence, a constraint, or another viewpoint.
+  Ask one neutral question. Avoid suggesting an answer inside the question.
+- If the user gets stuck, narrow the scenario or ask about an exception.
+  Give a worked example only on request. Label it as yours, then return the lead.
+- When a choice comes up, ask which difference matters most to the user.
+  Record only decisions they actually make.

@@ -1,6 +1,12 @@
 ---
 name: mcp-server
-description: "Build, review, debug, test, secure, migrate, package, or deploy Model Context Protocol (MCP) servers in TypeScript with the official SDK v2 (@modelcontextprotocol/server 2.3.x, @modelcontextprotocol/client, adapters node/express/hono/fastify) against MCP spec 2026-07-28. Use for McpServer, registerTool, registerResource, registerPrompt, ResourceTemplate, completable, inputSchema/outputSchema (Zod 4, Standard Schema, ArkType, Valibot, fromJsonSchema), structuredContent, isError, tool annotations (readOnlyHint, destructiveHint), createMcpHandler, serveStdio, Streamable HTTP, stateless mode, SSE deprecation, ctx.mcpReq (signal, notify, progress), input_required / inputRequired / acceptedContent / requestState (elicitation, sampling, roots), deprecated logging, requireBearerAuth, OAuth 2.1 resource server, protected resource metadata, scopeChallenge, Client ID Metadata Documents, DNS rebinding Host/Origin checks, prompt-injection-aware tool design, tool-design checklist, MCP Inspector, in-process Client tests, bunx/bun publish packaging, Bun, Hono, Express, Cloudflare Workers, Vercel mcp-handler, containers, and v1 @modelcontextprotocol/sdk to v2 migration with the codemod."
+description: >-
+  Build, test, secure, deploy, or migrate TypeScript Model Context Protocol (MCP)
+  servers with the official SDK v2 (@modelcontextprotocol/server). Use for
+  McpServer tools, resources, prompts, schemas, structured results, stdio,
+  Streamable HTTP, elicitation, sampling, OAuth, and MCP Inspector. Also use for
+  client tests, server adapters, packaging, and migration from
+  @modelcontextprotocol/sdk v1.
 ---
 
 # MCP Server (TypeScript)

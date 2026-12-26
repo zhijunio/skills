@@ -1,6 +1,6 @@
 ---
 name: vitest
-description: "Build, review, debug, configure, migrate, teach, or plan Vitest testing with current docs and a full usage guide. Use for vitest 5, vitest.config, defineConfig from vitest/config, describe/it/test/expect, vi mocks, vi.when, snapshots, coverage (@vitest/coverage-v8), browser mode (@vitest/browser-playwright), projects, pools/maxWorkers, reporters, UI, bench fixture, typecheck, vitest doctor, fsModuleCache, and Jest / Vitest 3→4 / 4→5 migration."
+description: "Build, review, debug, configure, migrate, teach, or plan Vitest testing with current docs and a full usage guide. Use for vitest 5, vitest.config, defineConfig from vitest/config, describe/it/test/expect, vi mocks, vi.when, snapshots, coverage (@vitest/coverage-v8), browser mode (@vitest/browser-playwright), projects, pools/maxWorkers, reporters, UI, bench fixture, typecheck, vitest doctor, fsModuleCache, and Jest / Vitest 3→4 / 4→5 migration. Use the optional architecture guide only on request for test layout, workspace projects, fixtures, and scripts."
 ---
 
 # Vitest
@@ -8,6 +8,18 @@ description: "Build, review, debug, configure, migrate, teach, or plan Vitest te
 Use this skill when work touches Vitest: writing/running tests, config, mocks/snapshots, coverage, browser mode, projects/pools, reporters, or migrating from Jest / Vitest 3 / Vitest 4.
 
 Snapshot: `vitest@5.0.3` (2026-10-01). Refresh from [source-map.md](references/source-map.md) if versions differ.
+
+## Architecture on request
+
+Only use the [architecture guide](references/architecture.md) when the user explicitly requests architecture work or this layout.
+For ordinary tasks, skip this section. Follow existing project rules unless the user requests a migration.
+For a review, report differences and proposed changes without editing files.
+
+- Check [layout](references/tree.md), [rules](references/rules.md), [examples](references/examples.md), and the [checklist](references/checklist.md).
+- Check [test selection](references/test-signal.md). Ask before adding a test setup.
+- Read only the extensions that match the project.
+  - [coverage](references/with-coverage.md), [Effect testing](references/with-effect-testing.md), [Elysia Eden](references/with-elysia-eden.md), [live harness](references/with-live-harness.md).
+  - [React with happy-dom](references/with-react-happy-dom.md), [Storybook browser](references/with-storybook-browser.md), [Testcontainers](references/with-testcontainers.md), [typecheck project](references/with-typecheck-project.md).
 
 ## Workflow
 

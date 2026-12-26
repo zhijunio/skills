@@ -1,4 +1,4 @@
 interface:
   display_name: "Brainstorm"
-  short_description: "Clarify needs and explore options read-only"
-  default_prompt: "Use $brainstorm to clarify this idea or compare options without changing the codebase."
+  short_description: "Explore ideas, run interviews, or host a roundtable"
+  default_prompt: "Use $brainstorm to explore this idea, test it, or host a roundtable with different perspectives."

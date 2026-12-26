@@ -1,6 +1,11 @@
 ---
 name: phaser
-description: "Build, review, debug, migrate, or plan Phaser 4 HTML5 2D games (phaser 4.2.x, WebGL render nodes and Filters). Use for Phaser.Game and GameConfig, scale manager (FIT, RESIZE, pixelArt), Scene lifecycle (init, preload, create, update), loader and asset packs, sprites, images, text, BitmapText, containers, groups, TileSprite, Graphics, animations, tweens, timelines, input (pointer, keyboard, gamepad), cameras, Arcade and Matter physics, Tiled tilemaps, TilemapGPULayer, SpriteGPULayer, particles, sound, DataManager and events, filters (internal and external, masks, glow, blur), lighting, Mesh2D, Stencil, RenderTexture, EventBus bridges for React, Vue, Svelte, or Next.js, Vite and TypeScript setup, pooling, memory and mobile performance, companion packages (@phaserjs/create-game, @esotericsoftware/spine-phaser-v4, phaser4-rex-plugins, rexUI, phaser-raycaster, phaser-box2d, Rapier, @phaserjs/game-agent, Phaser Editor, editor-mcp-server), and Phaser 3 to Phaser 4 migration (pipelines, preFX, postFX, BitmapMask, setTintFill, Point, Math.TAU, DynamicTexture render)."
+description: >-
+  Build, review, debug, or migrate Phaser 4 HTML5 games. Use for Phaser.Game,
+  Scene lifecycle, asset loading, sprites, animation, input, cameras, tilemaps,
+  Arcade or Matter physics, particles, and audio. Also use for WebGL filters, GPU
+  layers, mobile performance, TypeScript setup, framework integration, plugins,
+  and Phaser 3 migration.
 ---
 
 # Phaser

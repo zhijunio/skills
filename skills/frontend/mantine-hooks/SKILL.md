@@ -1,6 +1,6 @@
 ---
 name: mantine-hooks
-description: "Build, review, debug, migrate, or plan React code with @mantine/hooks only (standalone React hooks package). Use for useDisclosure, useToggle, useListState, useLocalStorage, useSessionStorage, useHotkeys, getHotkeyHandler, useClickOutside, useDebouncedValue, useDebouncedState, useDebouncedCallback, useThrottledValue, useMediaQuery, useColorScheme, useReducedMotion, useMergedRef, useMove, useDrag, useMask, useCollapse, useHorizontalCollapse, useRovingIndex, useSplitter, useFloatingWindow, useUncontrolled, useFocusTrap, useIntersection, useResizeObserver, useFetch, clamp, randomId, and Mantine 8→9 hooks migrations. Do not use for @mantine/core components, @mantine/form, themes, or other Mantine packages."
+description: "Build, review, debug, and migrate React code using @mantine/hooks. Use for hook APIs such as useDisclosure, useLocalStorage, useHotkeys, useMediaQuery, useDebouncedValue, SSR, events, observers, timing, and Mantine 8 to 9 upgrades. Audit or replace custom hooks, effects, and utilities on request. Exclude @mantine/core and @mantine/form."
 ---
 
 # Mantine Hooks
@@ -8,6 +8,13 @@ description: "Build, review, debug, migrate, or plan React code with @mantine/ho
 Use this skill for **`@mantine/hooks` only** — the standalone React hooks package. Do not pull in `@mantine/core`, `@mantine/form`, or other `@mantine/*` packages unless the user explicitly asks for them outside this skill.
 
 Prefer current docs over memory. Pin narrative to **`@mantine/hooks@9.x`** (npm `latest` snapshot: **9.6.3**, peer **`react@^19.2.0`**; 9.5.1–9.6.3 added no new hook exports).
+
+## Audit or replace custom hooks
+
+For requests to find or replace custom equivalents, follow [hook migration](references/hook-migration.md).
+Check [candidates](references/candidates.md) against the [catalog](references/catalog.md) and [behavior checks](references/parity.md).
+An audit ends with findings. Replace code only when requested. Ask before adding a dependency or changing visible behavior.
+For authorized delegation, use the [worker brief](references/worker-brief.md). Otherwise process each batch locally.
 
 ## Workflow
 

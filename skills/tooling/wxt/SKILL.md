@@ -1,6 +1,11 @@
 ---
 name: wxt
-description: "Build, review, debug, test, migrate, or publish browser extensions with WXT (wxt 0.21.x, Manifest V3, Chrome first; Firefox, Edge, Safari builds). Use for wxt.config.ts, entrypoints/ (defineBackground, defineContentScript, defineUnlistedScript, popup, options, sidepanel, newtab, devtools, sandbox, unlisted pages), generated manifest and per-browser overrides, the browser global (wxt/browser, @wxt-dev/browser), storage.defineItem (@wxt-dev/storage, versioning, migrations), createShadowRootUi/createIntegratedUi/createIframeUi, ContentScriptContext (ctx.isValid, ctx.onInvalidated, ctx.addEventListener), wxt:locationchange for SPA navigation, injectScript for MAIN-world code, messaging (@webext-core/messaging), auto-imports/#imports, env vars and modes, @wxt-dev/module-react/vue/svelte/solid, @wxt-dev/i18n, web-ext dev browser startup (web-ext.config.ts), WxtVitest and fakeBrowser, Playwright E2E on .output/chrome-mv3, wxt build/zip/submit/prepare, Firefox sources zip and data_collection_permissions, Safari converter, and migrating plain MV3, Plasmo, CRXJS or vite-plugin-web-extension into WXT. Also covers MV3 platform rules inside WXT: service worker termination, permissions vs host_permissions vs optional, declarativeNetRequest, offscreen documents, alarms, side panel, CSP and the remote-code ban, SPA scraping on X, YouTube, TikTok, Twitch, Kick, Instagram, Facebook (MutationObserver, shadow DOM UI, selector resilience), cookies/identity auth, Chrome Web Store review and rejection reasons."
+description: >-
+  Build, debug, test, migrate, or publish browser extensions with WXT and Manifest
+  V3 for Chrome, Firefox, Edge, or Safari. Use for wxt.config.ts, entrypoints,
+  background workers, content scripts, messaging, storage, permissions, SPA
+  navigation, shadow DOM UI, browser APIs, WxtVitest, and Playwright. Also use for
+  store submissions and migrations from Plasmo, CRXJS, or plain MV3.
 ---
 
 # WXT

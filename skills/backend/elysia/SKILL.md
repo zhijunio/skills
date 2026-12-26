@@ -1,11 +1,24 @@
 ---
 name: elysia
-description: "Build, review, debug, test, migrate, secure, or deploy Elysia and ElysiaJS applications with current documentation. Use for Bun or Node Elysia servers, routes, schemas and validation, lifecycle hooks, plugins and scope, guards, macros, context extension, error handling, Eden Treaty, OpenAPI, WebSocket, SSE, runtime adapters, security advisories, production readiness, and Elysia 1.4 to Elysia 2 beta (elysia@next, @elysia/codemod) migration. Reject route factories that pass db, Effect runtime, or other app singletons as arguments or via decorate; import those modules directly. Endpoint tests must use @elysia/eden treaty(app) — ban app.handle(new Request(...)) helpers."
+description: "Build, review, debug, test, migrate, secure, or deploy Elysia and ElysiaJS applications with current documentation. Use for Bun or Node Elysia servers, routes, schemas and validation, lifecycle hooks, plugins and scope, guards, macros, context extension, error handling, Eden Treaty, OpenAPI, WebSocket, SSE, runtime adapters, security advisories, production readiness, and Elysia 1.4 to Elysia 2 beta (elysia@next, @elysia/codemod) migration. Reject route factories that pass db, Effect runtime, or other app singletons as arguments or via decorate; import those modules directly. Endpoint tests must use @elysia/eden treaty(app) — ban app.handle(new Request(...)) helpers. Use the optional architecture guide only on request for feature modules, routes, schema ownership, and mount tables."
 ---
 
 # Elysia
 
 Use this skill when the work touches Elysia or ElysiaJS.
+
+## Architecture on request
+
+Only use the [architecture guide](references/architecture.md) when the user explicitly requests architecture work or this layout.
+For ordinary tasks, skip this section. Follow existing project rules unless the user requests a migration.
+For a review, report differences and proposed changes without editing files.
+
+- Check [layout](references/tree.md), [rules](references/rules.md), [examples](references/examples.md), and the [checklist](references/checklist.md).
+- Read only the extensions that match the project.
+  - [API key authentication](references/with-api-key-auth.md), [capability checks](references/with-capability-authz.md), [cron](references/with-cron.md), [domain packages](references/with-domain-packages.md).
+  - [Drizzle](references/with-drizzle.md), [Effect](references/with-effect.md), [env](references/with-env.md), [HTTP errors](references/with-http-errors.md).
+  - [observability](references/with-observability.md), [OpenAPI](references/with-openapi.md), [service auth](references/with-service-auth.md), [session auth](references/with-session-auth.md).
+  - [shared plugins](references/with-shared-plugins.md), [Vitest](references/with-vitest.md), [webhooks](references/with-webhooks.md).
 
 ## Workflow
 

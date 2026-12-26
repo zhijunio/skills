@@ -1,58 +1,55 @@
 # Headless Mode
 
-Use this guide only when no interactive user is present. An interactive request
-such as “brainstorm this and give me HTML” still uses [autonomous mode](mode-autonomous.md).
+Use this mode when a caller sets `headless: true` or the host confirms there
+is no interactive user. An interactive request for HTML still uses chat.
+When unsure, use chat.
 
-## Entry signals
+## Inputs and execution
 
-Start headless mode when one of these machine signals is present:
+Read the supplied `topic`, `goal`, and `context` (text or file paths). Infer
+the topic only from the request or its supplied context. Use requested `techniques` when
+present. Follow the relevant mode in [SKILL.md](../SKILL.md#choose-the-next-step).
+Skip interactive questions. Record missing information in `open_questions`. For interviews, list unresolved choices and proposed answers separately. Never accept recommendations for the user.
 
-- The caller sets `headless: true` or an equivalent host flag.
-- Another skill or runner starts the task without a TTY or user message stream.
-- The caller declares a headless run and the host context confirms it.
-
-If the signal is unclear, use interactive mode.
-
-## Inputs
-
-The caller may provide:
-
-- `topic`: the topic. It must be explicit or reliably inferable.
-- `goal`: the goal or background.
-- `techniques`: requested techniques. Select suitable techniques when omitted.
-- `context`: source text or file paths to use as evidence.
-- `artifacts`: `html`, `intent`, or both. Do not create files when omitted.
-
-## Execution
-
-1. Read the supplied context and relevant project material. Extract the topic,
-   goal, current state, and constraints. Put inferred content in `assumptions`.
-   Return `blocked` when a missing fact makes the result speculative.
-2. Use requested techniques. Otherwise select one or a small set based on the
-   goal. Use `brain.py` for category lookup or random selection when useful.
-3. Explore diverse directions without a target idea count or method-switching
-   quota. Summarize directions, assumptions, and open questions before
-   converging.
-4. Create files only when `artifacts` explicitly requests them. Write them under
-   `docs/brainstorm/` using [finalize.md](finalize.md). Do not open a browser.
-
-Do not greet, ask questions, or add conversational filler. If you infer key
-inputs, list them in `assumptions`.
+Apply the same read-only rules. For roundtables, summarize role disagreements in `options`. Never update group settings or memory in this mode. Only an explicit `artifacts` request for `html`,
+`intent`, or both permits files. Use [finalize.md](finalize.md) for paths and
+content. Never open a browser. If blocked, create no files.
 
 ## Return value
 
-Return exactly one JSON object. Use `complete` when the input is sufficient,
-`partial` when artifacts were created with important inferred input, and
-`blocked` when the input is insufficient.
+Return one JSON object without Markdown or extra text. Use the input language
+for prose. Keep the keys below even without files. Use empty arrays for empty
+lists. Each list contains strings. Keep `intent` equal to `brainstorm`.
 
-Omit paths for artifacts that were not created.
+Choose the first matching status.
+
+1. `blocked` if no useful answer is possible. Explain the blocker in `summary`
+   and list the missing inputs in `open_questions`. Do not invent options.
+2. `partial` if useful work remains conditional on missing evidence or a
+   requested file could not be created. Explain the limit in `summary`.
+3. `complete` if the result answers the request and any requested files exist.
+   A supported finding that no option qualifies can be a complete answer.
+
+Put the substantive answer in `summary` even when files exist. Include only
+confirmed user choices in `decisions`. Keep proposed actions in `recommendations`.
+Use `options` for distinct ideas or comparisons, including the main tradeoff
+of each.
+Only add `html` and `intent_doc` for files actually created. Each path is a string.
 
 ```json
 {
   "status": "complete",
   "intent": "brainstorm",
-  "html": "<actual HTML path>",
-  "intent_doc": "<actual intent document path>",
-  "assumptions": []
+  "summary": "A shared page makes missing updates visible in one place.",
+  "facts": ["The team already uses a shared document and a group chat."],
+  "decisions": [],
+  "options": [
+    "Chat takes fewer steps, but discussion can separate updates.",
+    "A shared page takes one extra click and keeps all updates together."
+  ],
+  "recommendations": ["Try the shared page for two Fridays."],
+  "assumptions": [],
+  "open_questions": [],
+  "next_steps": ["Check whether everyone can post and read updates within five minutes."]
 }
 ```

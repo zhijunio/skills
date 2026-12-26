@@ -1,134 +1,98 @@
 ---
 name: brainstorm
-description: >-
-  Run a read-only discovery session before implementation. Use to clarify
-  requirements, explore product ideas, compare technical options, investigate
-  codebase questions, or research alternatives when the user asks to brainstorm,
-  think first, explore, research only, or discuss before making changes. Do not
-  mutate the repo unless the user explicitly requests a brainstorm artifact.
+description: Explore ideas, clarify requirements, compare options, test assumptions, run decision interviews, or host a multi-role roundtable. Use for brainstorming, managing role groups, and resuming idea sessions. Default to read-only discussion.
 ---
 
 # Brainstorm
 
-Produce a decision-ready result without implementing it. The result may be a
-clarified requirement, a set of ideas, a technical comparison, an investigation
-brief, or an open-question ledger.
+Help the user understand a problem, find options, or make a decision.
+Stop at the outcome they requested. A useful result can be one open question.
 
-## Choose a mode
+## Read-only boundary
 
-Use one primary mode. Do not force the user through all modes.
+Read files, history, project guidance, and relevant sources. Use only inspection
+commands that leave project state, caches, services, and databases unchanged.
 
-- **Clarify requirements** when the desired behavior, audience, scope, or
-  acceptance criteria are unclear. Start with a concrete scenario. Clarify the
-  goal, behavior, scope, non-goals, constraints, and observable success. Ask
-  only questions that can change the decision. Do not choose technology before
-  the behavior needs a technical decision.
-- **Explore ideas** when the user wants product directions or creative options.
-  Choose one participation style and read its guide:
-  [facilitator](references/mode-facilitator.md),
-  [partner](references/mode-partner.md), or
-  [autonomous](references/mode-autonomous.md).
-- **Explore solutions** when the goal is known but the architecture, API,
-  implementation, or debugging approach is not. Compare viable options against
-  the same goals and constraints.
+Do not edit, generate, move, delete, or format files. Do not install dependencies,
+apply patches, change Git state, open pull requests, or update task trackers.
 
-If the user asks for a direct recommendation, state the assumptions that make
-the recommendation possible. Do not present an assumption as a user decision.
+Write only files the user explicitly requests. For roundtables, retain existing
+`docs/party-mode/` paths for approved configuration, memory, and HTML. A
+configuration setting alone grants no write permission. For other modes,
+save new files under `docs/brainstorm/` using [finalize.md](references/finalize.md).
+Only update an existing session elsewhere when the user requests that specific file.
+This permission covers only that artifact. It does not authorize implementation.
 
-## Read-only contract
+## Choose the next step
 
-Brainstorm mode does not change the codebase or persistent project state.
+For `headless: true` or a caller without an interactive user, follow
+[headless.md](references/headless.md) instead of asking questions. Otherwise
+use the user's language. Keep file paths, API names, and errors exact.
 
-Do not, unless the user explicitly exits brainstorm mode:
+Start with the user's goal and what they already know. Verify facts you can
+check before asking. Follow one mode at a time. Skip steps the user has resolved.
 
-- create, edit, delete, move, format, or generate files;
-- apply patches or automated refactors;
-- install, upgrade, or remove dependencies;
-- run commands that write to the repo, database, services, caches, generated
-  output, lockfiles, or configuration;
-- commit, stage, branch, rebase, push, open a PR, or change a task tracker; or
-- begin implementation after a request for exploration or discussion.
+- **Host a roundtable.** When the user wants a conversation among roles,
+  a named group, reusable roles, or `--party`, use [roundtables](references/roundtable.md).
+  Prefer ordinary chat. For reusable groups, read [configuration](references/create-party.md).
+  Use [memory](references/party-memory.md) only when relevant. For authorized
+  independent participants, see [subagents](references/mode-subagent.md)
+  or [teams](references/mode-agent-team.md).
+- **Test an idea.** For a specific claim, an attack or defense, or a request to
+  find failure conditions, follow [pressure testing](references/challenge.md).
+  Use [session storage](references/session.md) to save, resume, or view an HTML session.
+- **Interview for decisions.** When the user wants to settle related choices
+  with suggested answers, follow [decision interviews](references/interview.md).
+  Ask independent questions together. Keep dependent questions for later.
+- **Clarify requirements.** If the user proposes a feature, find the problem
+  it should solve. Ask who experienced it, what happened, and what should change.
+  Use a real example to identify scope, exclusions, constraints, and observable
+  success. Delay technical choices until they affect behavior.
+- **Explore ideas.** Seek distinct ways to reach the goal. For user-led thinking,
+  [facilitate](references/mode-facilitator.md). To build ideas together,
+  [work as a partner](references/mode-partner.md). For independent suggestions,
+  [work autonomously](references/mode-autonomous.md).
+- **Explore solutions.** For a known goal, compare viable approaches under the
+  same constraints. For a factual investigation, trace the evidence first.
+  Answer the question directly if no choice remains.
 
-An explicitly requested brainstorm artifact is the only exception. Write it
-under `docs/brainstorm/` and do not change source code, configuration, or
-dependencies.
+Carry confirmed decisions and constraints across modes. Apply the user's
+latest corrections. Revisit earlier conclusions only where the change matters.
+Keep the user's participation style until they change it. A request to
+continue resumes the last open point. It does not approve a proposal.
 
-Allowed work includes reading files and history, searching the codebase,
-running state-inspection commands, researching current external sources, and
-proposing options, diagrams, risks, tradeoffs, and next steps.
+## Guide the discussion
 
-## Session workflow
+- Outside decision interviews, ask one question at a time by default. Start with the question most likely
+  to change the direction. Wait for the answer before asking dependent questions.
+- If two interpretations lead to different outcomes, explain the difference.
+  Ask which applies. For a direct answer, give conditional advice when needed.
+  If the user cannot answer, explain how to check instead of repeating the question.
+- When the user gets stuck, offer a concrete example if the participation style
+  allows it. Label your contribution. Keep the user's ideas and decisions distinct.
+- Use ordinary conversation first. For a structured exercise or method lookup,
+  see [in-chat-techniques.md](references/in-chat-techniques.md).
+- During exploration, preserve unusual ideas and delay ranking. Before recommending
+  a direction, check the assumption most likely to overturn it. Look for contrary
+  evidence or a counterexample. Explain what would change the recommendation.
+- At a change of direction, summarize only new decisions and unresolved issues
+  that affect the next step. Do not repeat the discussion after each reply.
 
-1. Confirm the topic and mode when the request is ambiguous. State the read-only
-   boundary when the user may expect implementation.
-2. Read the relevant project guidance, code, docs, tests, history, and external
-   sources. Verify facts that can be checked instead of asking for them.
-3. Separate user decisions, project facts, assistant recommendations, and
-   assumptions.
-4. Map goals, constraints, non-goals, unknowns, risks, stakeholders, and
-   direction-changing questions.
-5. Ask a few high-leverage questions, or continue with clearly marked
-   assumptions when the user asks for direct exploration.
-6. During divergence, preserve multiple directions and do not rank too early.
-7. When the user is ready to decide, read [converge.md](references/converge.md)
-   and compare candidates with the same criteria.
-8. Deliver the smallest useful summary. Do not start design, planning, or
-   implementation automatically.
+## Decide when to stop
 
-## Questions and attribution
-
-- Match the user’s language in interactive sessions unless the user requests
-  another language. Keep code, API names, errors, and file paths exact.
-- Ask about goals, constraints, deadlines, target users, risk tolerance, and
-  non-goals only when the answer can affect the result.
-- Ask dependent questions after the answer they depend on is known.
-- When interpretations conflict, show their different outcomes and ask the user
-  to choose.
-- Keep the user’s ideas distinct from assistant suggestions. Label examples,
-  recommendations, assumptions, and confirmed decisions.
-- Review new decisions and unresolved direction-changing questions after each
-  round. Do not keep a round-by-round transcript.
-
-## Resource routing
-
-Read only the resource needed for the current mode:
-
-- Structured techniques: [in-chat-techniques.md](references/in-chat-techniques.md).
-  Use `scripts/brain.py` only when method lookup, random selection, validation,
-  or visual browsing will improve the session. `assets/brain-selector-zh-cn.html` is
-  the checked-in offline selector; regenerate it with `html --out PATH` after
-  changing the catalog.
-- Convergence: [converge.md](references/converge.md).
-- Delivery and saved artifacts: [finalize.md](references/finalize.md).
-- Non-interactive callers: [headless.md](references/headless.md).
+For a pressure test, roundtable, or interview, use that mode’s stopping rules.
+When the user wants to compare, narrow, or choose, use
+[converge.md](references/converge.md). If they only want ideas, stop after
+delivery. If they ask to stop early, summarize what remains open.
 
 ## Output contract
 
-Deliver a concise result that separates:
+For a final summary, use [finalize.md](references/finalize.md). Lead with the
+answer or the decision still needed. Distinguish verified facts, user decisions,
+recommendations, assumptions, open questions, and next steps where relevant.
+Omit empty sections. Deliver in chat by default. Never save a transcript.
 
-- confirmed user decisions;
-- verified project or external facts;
-- assistant recommendations;
-- assumptions;
-- unresolved questions; and
-- next steps.
-
-For requirements, include representative scenarios and failure boundaries when
-they can change behavior. Default delivery stays in chat. Save an HTML review or
-intent document only when the user explicitly requests it, under
-`docs/brainstorm/`. Never save a round-by-round transcript.
-
-## Exit
-
-Remain read-only until the user clearly asks to change state, for example:
-
-- “Implement this.”
-- “Make the changes.”
-- “Edit the files.”
-- “Apply the plan.”
-- “Write this into the repo.”
-- “Install it.”
-- “Commit it.”
-
-After the user exits, restate the implementation scope and assumptions before
-editing. Requesting a brainstorm artifact does not exit brainstorm mode.
+Stay read-only until the user clearly requests a state change such as editing,
+installing, or committing. Agreement with an idea alone does not grant permission.
+Before acting, restate the requested scope and any assumptions. Do not start
+design, planning, or implementation automatically.

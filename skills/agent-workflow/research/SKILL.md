@@ -1,6 +1,6 @@
 ---
 name: research
-description: Evidence-first research workflow for external web/source research and internal codebase investigation. Use when the user invokes $research, asks to research, investigate, audit what exists, compare options, understand current implementation, gather evidence, inspect docs, look up current facts, or answer repo-grounded questions before implementation. Prefer optional parallel agents for broad, separable research lanes such as external sources, codebase evidence, docs, risks, and competitor or alternative analysis.
+description: Research external sources or trace code and Git history. Use for quick fact checks, deep investigations, research prompts, comparisons, and report updates. Cite evidence and flag uncertainty. Save reports only on request.
 ---
 
 # Research
@@ -8,6 +8,30 @@ description: Evidence-first research workflow for external web/source research a
 ## Overview
 
 Run source-backed research before recommending or implementing. Combine external evidence, internal repository evidence, and explicit uncertainty so the user can trust what is known, inferred, outdated, or still unknown.
+
+## Choose the depth
+
+Use the workflow below for a focused lookup or investigation. For a decision
+that needs several independent sources, a report update, a research prompt,
+a headless request, or commit-level code tracing, follow [deep research](references/deep-research.md).
+Use its approval, report, and non-interactive rules for that work. A short
+lookup needs no planning interview. Do not start a second workflow after delivery.
+
+Read only the relevant guide for a deep task.
+
+- [Draft a prompt](references/draft.md), [run research](references/run.md),
+  [process a report](references/process.md), or [refresh it](references/lifecycle.md).
+- [Compare options](references/selection.md) or [trace code](references/codebase.md).
+  For code research, [locate](references/codebase-locator.md),
+  [analyze](references/codebase-analyzer.md), [trace history](references/codebase-historian.md),
+  and [verify](references/codebase-verifier.md) as needed.
+- Select a domain if needed. Use [market](references/market.md),
+  [industry](references/domain.md), [technical](references/technical.md),
+  [competitors](references/competitive.md), [user feedback](references/user-voice.md),
+  or [academic literature](references/academic-lit.md).
+- [Verify claims](references/verification.md), [summarize](references/synthesis.md),
+  and [check the result](references/finalize.md). See [HTML reports](references/html-briefing.md)
+  only on request. Use [optional tools](references/tooling.md) or keep a manual evidence list.
 
 ## Core Contract
 

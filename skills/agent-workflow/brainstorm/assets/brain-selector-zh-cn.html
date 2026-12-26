@@ -67,7 +67,7 @@
   section { margin:0 0 26px; }
   section > h2 { font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--c); margin:0 0 10px; border-bottom:1px solid color-mix(in srgb, var(--c) 24%, var(--line)); padding-bottom:6px; }
   section > h2 .cnt { color:color-mix(in srgb, var(--c) 45%, var(--cnt)); margin-left:6px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(360px,1fr)); gap:10px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr)); gap:10px; }
   label.tech { display:flex; gap:12px; align-items:flex-start; background:color-mix(in srgb, var(--c) 5%, var(--surface)); border:1px solid color-mix(in srgb, var(--c) 18%, var(--line)); border-radius:10px; padding:11px 13px; cursor:pointer; transition:border-color .12s, box-shadow .12s, background .12s; }
   label.tech:hover { border-color:color-mix(in srgb, var(--c) 45%, var(--surface)); }
   label.tech input { margin-top:2px; width:17px; height:17px; accent-color:var(--c); flex:none; }
@@ -88,6 +88,11 @@
   label.tech.invent:hover { border-color:var(--c); }
   label.tech.invent .n { color:var(--c); }
   label.tech.hidden { display:none; }
+  @media (max-width:700px), (max-height:560px) {
+    header { position:static; }
+    .hwrap, main { padding-inline:14px; }
+    .tech .ico { width:28px; height:28px; }
+  }
   footer { text-align:center; color:var(--foot); font-size:12px; padding:24px; }
 </style>
 </head>
@@ -98,7 +103,7 @@
     <h1>头脑风暴技法选择器</h1>
     <button id="theme" class="themebtn" type="button" aria-label="切换明暗主题" title="切换明暗主题"></button>
   </div>
-  <p class="sub">选好协作模式和技法，点击<strong>复制提示</strong>，再粘贴回对话开始。 共 13 个类别，108 种技法。</p>
+  <p class="sub">选好模式后，点击<strong>复制提示</strong>，粘贴到对话中并补充主题。共 13 个类别，108 种技法。</p>
 
   <div class="composer">
     <div class="grp">
@@ -112,11 +117,11 @@
     </div>
     <div class="grp">
       <span class="glabel">技法</span>
-      <span class="pill">已选 <b id="pickN">0</b></span>
+      <span class="pill">已选 <b id="pickN">0</b><span id="hiddenPicks"></span></span>
       <span class="step">随机抽取 <button type="button" data-step="rand" data-d="-1">&minus;</button><b id="randN">0</b><button type="button" data-step="rand" data-d="1">+</button></span>
       <span class="step">现场发明 <button type="button" data-step="inv" data-d="-1">&minus;</button><b id="invN">0</b><button type="button" data-step="inv" data-d="1">+</button></span>
       <span class="step">由助手挑选 <button type="button" data-step="ai" data-d="-1">&minus;</button><b id="aiN">0</b><button type="button" data-step="ai" data-d="1">+</button></span>
-      <span class="total" id="total">共 0 种 · 通常从 3–4 种开始</span>
+      <span class="total" id="total">共 0 种 · 可直接开始</span>
       <button id="copy" type="button">复制提示</button>
     </div>
   </div>
@@ -163,7 +168,7 @@
   var state = { mode: 'facilitator', rand: 0, inv: 0, ai: 0 };
   var MODE_HINTS = {
     'facilitator': '你负责发想，助手用提问和约束引导你。',
-    'partner': '你主导发想，助手接力补充，日志注明每个想法的来源。',
+    'partner': '你提出想法，助手补充建议，并区分双方的想法。',
     'autonomous': '助手完成发想并展示结果，你可以接着讨论。'
   };
   var MODE_LABELS = { facilitator: '主持', partner: '共创', autonomous: '代想' };
@@ -202,59 +207,61 @@
       var sec = null;
       for (var i = 0; i < sections.length; i++){ if (sections[i].dataset.cat === chip.dataset.cat){ sec = sections[i]; break; } }
       if (!sec){ return; }
-      var top = sec.getBoundingClientRect().top + window.pageYOffset - header.offsetHeight - 8;
+      var offset = getComputedStyle(header).position === 'sticky' ? header.offsetHeight : 0;
+      var top = sec.getBoundingClientRect().top + window.pageYOffset - offset - 8;
       window.scrollTo({ top: top, behavior: 'smooth' });
     });
   });
 
-  boxes.forEach(function(b){ b.addEventListener('change', update); });
-
-  // A `classic` technique appears twice (lead "Proven & Professional" group + its home
-  // category), so de-dupe checked picks by name; the lead copy carries data-lead.
-  function checkedTech(){
-    var seen = Object.create(null), out = [];
-    techBoxes.forEach(function(b){
-      if (!b.checked || seen[b.dataset.name]) { return; }
-      seen[b.dataset.name] = 1;
-      out.push(b);
+  boxes.forEach(function(b){
+    b.addEventListener('change', function(){
+      if (b.dataset.name){
+        techBoxes.forEach(function(copy){
+          if (copy.dataset.name === b.dataset.name){ copy.checked = b.checked; }
+        });
+      }
+      update();
     });
-    return out;
+  });
+
+  // Count only the home card for techniques also shown in the classic group.
+  function checkedTech(){
+    return techBoxes.filter(function(b){ return b.checked && !b.dataset.lead; });
   }
   function checkedInvent(){ return inventBoxes.filter(function(b){ return b.checked; }); }
 
   function update(){
     // rand can't exceed what the pool can supply — keep the counter honest with the draw
-    if (state.rand > randomPool().length){ state.rand = randomPool().length; }
-    $('pickN').textContent = checkedTech().length;
+    state.rand = Math.min(state.rand, randomPool().length);
+    var picks = checkedTech();
+    var hidden = picks.filter(function(b){ return b.closest('.hidden'); }).length;
+    $('pickN').textContent = picks.length;
+    $('hiddenPicks').textContent = hidden ? '（含筛选外 ' + hidden + ' 种）' : '';
     $('randN').textContent = state.rand;
     $('invN').textContent = state.inv;
     $('aiN').textContent = state.ai;
-    var total = checkedTech().length + state.rand + state.inv + checkedInvent().length + state.ai;
+    var total = picks.length + state.rand + state.inv + checkedInvent().length + state.ai;
     var t = $('total');
-    t.textContent = '共 ' + total + ' 种 · 通常从 3–4 种开始';
+    t.textContent = '共 ' + total + ' 种' + (total ? '' : ' · 可直接开始');
     t.classList.toggle('warn', total > 5);
   }
 
   // "Great for" goal filter: clicking a goal narrows visible cards to those tagged with it.
   var goalBtns = all.call(document.querySelectorAll('.goal'));
-  function activeGoals(){ return goalBtns.filter(function(b){ return b.classList.contains('on'); }).map(function(b){ return b.dataset.goal; }); }
+  function activeGoals(){ return goalBtns.filter(function(b){ return b.classList.contains('on'); }); }
   function applyFilter(){
     var act = activeGoals();
-    all.call(document.querySelectorAll('label.tech')).forEach(function(lab){
-      var inp = lab.querySelector('input');
-      if (inp.dataset.invent){ return; }  // invent cards aren't goal-tagged — always visible
+    techBoxes.forEach(function(inp){
       var good = (inp.dataset.good || '').split('|');
-      var show = !act.length || act.some(function(g){ return good.indexOf(g) >= 0; });
-      lab.classList.toggle('hidden', !show);
+      var show = !act.length || act.some(function(btn){ return good.includes(btn.dataset.goal); });
+      inp.closest('label').classList.toggle('hidden', !show);
     });
+    update();
   }
   goalBtns.forEach(function(b){ b.addEventListener('click', function(){ b.classList.toggle('on'); applyFilter(); }); });
 
   function randomPool(){
-    var picked = Object.create(null);
-    checkedTech().forEach(function(b){ picked[b.dataset.name] = 1; });
-    // draw from unchecked, non-lead copies, skipping anything already picked
-    return techBoxes.filter(function(b){ return !b.checked && !b.dataset.lead && !picked[b.dataset.name]; });
+    return techBoxes.filter(function(b){ return !b.checked && !b.dataset.lead && !b.closest('.hidden'); });
   }
 
   function sample(arr, n){
@@ -267,7 +274,9 @@
     var picks = checkedTech().map(function(b){ return { n: b.dataset.name, label: b.dataset.label, c: b.dataset.cat, key: b.dataset.category, d: b.dataset.desc, r: false }; });
     var rnd = sample(randomPool(), state.rand).map(function(b){ return { n: b.dataset.name, label: b.dataset.label, c: b.dataset.cat, key: b.dataset.category, d: b.dataset.desc, r: true }; });
     var techs = picks.concat(rnd);
-    var L = ['使用 $brainstorming 开始这一轮。', '', '协作模式：' + MODE_LABELS[state.mode] + ' (' + state.mode + ')'];
+    var L = ['使用 $brainstorm 开始这一轮。', '', '协作模式：' + MODE_LABELS[state.mode] + ' (' + state.mode + ')'];
+    var goals = activeGoals().map(function(btn){ return btn.textContent; });
+    if (goals.length){ L.push('探索目标：' + goals.join('、')); }
     if (techs.length){
       L.push('', '采用的技法：');
       techs.forEach(function(t, i){

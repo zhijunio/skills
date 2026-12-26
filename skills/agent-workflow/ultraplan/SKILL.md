@@ -1,13 +1,37 @@
 ---
 name: ultraplan
-description: Exhaustive planning interrogation for turning vague or complex requests into precise, implementation-ready plans. Use when the user invokes $ultraplan, says "ultraplan", "ultra plan", "deep plan", "plan mode", "ask me everything", "interrogate this", or asks the agent to resolve all requirements, use cases, edge cases, tradeoffs, and open questions before implementation.
+description: "Plan complex work, interview for requirements, draft a pull request description before coding, or save a phased plan under plans/ on request. Default to chat."
 ---
 
 # Ultraplan
 
+## PR description first
+
+When asked to write the PR first, use the [PR outline](references/pr-first.md).
+For a draft alone, respond in chat and stop. Skip the full interview and plan pack unless requested.
+Implement only within an explicit coding request. Publishing a PR requires a separate request.
+
 ## Overview
 
 Turn an underspecified or high-stakes request into a precise plan by deeply questioning the user, recommending an answer for every question, and converging on explicit decisions before implementation.
+
+## Choose the output
+
+Default to a plan in chat. Use the interview below to close gaps that
+project evidence cannot resolve. Preserve decisions the user already made.
+
+Only when the user requests a durable plan pack, follow
+[durable planning](references/durable-plan.md). A request to discuss,
+inspect, or outline a plan does not authorize file changes. If writing is
+unavailable, give the contents in chat and state that nothing was saved.
+
+For a new plans index, use the [index template](assets/plans-readme.md).
+For a saved pack, check [layout](references/layout.md), [evidence](references/research.md),
+and [pack rules](references/plan-pack.md). Use the [plan](references/plan-template.md),
+[status](references/status-template.md), [trace](references/trace-template.md),
+[execution](references/execution.md), and optional [phase](references/phase-template.md)
+templates. Check the [quality criteria](references/quality-bar.md) before delivery.
+Do not execute the plan without an explicit implementation request.
 
 ## Operating Mode
 

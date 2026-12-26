@@ -1,6 +1,11 @@
 ---
 name: react-scan
-description: "Find, explain, and fix React re-render and interaction performance problems with React Scan (react-scan 0.5.7). Use for installing react-scan (CLI init, auto.global.js script tag, scan() module import, Next.js App/Pages Router, Vite, React Router/Remix, TanStack Start, Astro, Rsbuild, Storybook, browser extension), keeping it dev-only, reading render outlines and ×N labels, the toolbar inspector \"what changed\" panel, the notifications/slowdowns panel (INP-style timing split, Ranked view, Memoizable badge, Copy Prompt), the FPS meter, the onRender/onCommitFinish options, react-scan/lite, react-component-name plugins, @react-scan/vite-plugin-react-scan, headless render counting with Playwright, and paste-in page probes for remounts, layout or scroll jumps, and long frames. Also use whenever a React app feels slow or janky, typing or clicking lags, a UI jumps, flickers, remounts, or loses state, components re-render too often, someone asks why a component rendered, or a memo/useMemo/useCallback/context/React Compiler fix needs to be measured before and after, even if React Scan is not named."
+description: >-
+  Diagnose React performance with React Scan (react-scan), even when the user only
+  describes symptoms. Use for excess re-renders, slow typing or clicks, flicker,
+  remounts, lost state, scroll jumps, or dropped frames. Set up development-only
+  tracing, read the render inspector, count renders with Playwright, and measure
+  memoization, context, or React Compiler changes.
 ---
 
 # React Scan

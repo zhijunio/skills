@@ -1,15 +1,25 @@
 ---
 name: design
-description: >-
-  Enforces modern website visual design on shadcn/ui + Tailwind: semantic OKLCH
-  tokens, type scale, light/dark palettes, spacing density, radius, elevation,
-  WCAG 2.2, and surface-specific layouts (marketing, dashboard, auth, settings,
-  tables, forms, docs, checkout, overlays, empty/error). Use when building,
-  restyling, reviewing, or theming any website UI, landing page, app shell,
-  or shadcn component composition.
+description: "Design, review, and improve web interfaces. Use for UI or UX critiques, redesigns, interaction polish, accessibility, or shadcn/ui and Tailwind styling. Cover layouts, tokens, typography, color, spacing, states, and motion."
 ---
 
 # Design
+
+## Choose the task
+
+For UI or UX diagnosis, redesign, or interaction improvements, use [UI improvement](references/ui-improvement.md).
+Use the existing design system. Review and proposal requests stop before edits.
+For requested fixes, compare options and implement the chosen change within scope.
+
+- Diagnose with [principles](references/mindset.md), [critique](references/critique-framework.md), and [usability](references/ux-heuristics.md).
+- Compare [solutions](references/solution-selection.md). Check [visual hierarchy](references/visual-craft.md),
+  [interactions](references/interaction-patterns.md), [states](references/states-and-feedback.md), and [motion](references/motion-craft.md).
+- Verify [interaction accessibility](references/interaction-accessibility.md), [web behavior](references/web-guidelines.md),
+  and [completion criteria](references/finish-bar.md). Use the [report templates](references/output-templates.md) as needed.
+
+For shadcn/ui styling, use the visual workflow below. Skip its stack-specific rules for other systems.
+
+## shadcn/ui visual design
 
 Enforce **correct visual design** for websites built with **shadcn/ui**, Tailwind
 semantic tokens, and Lucide. Classify the **surface** first. Do not apply

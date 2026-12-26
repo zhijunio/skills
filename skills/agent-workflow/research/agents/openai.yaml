@@ -1,4 +1,4 @@
 interface:
   display_name: "Research"
-  short_description: "External and codebase research workflow"
-  default_prompt: "Use $research to investigate this topic across external sources and the codebase before recommending next steps."
+  short_description: "Verify facts, trace code, or update a research report"
+  default_prompt: "Use $research to investigate this question, check the evidence, and explain what remains uncertain."

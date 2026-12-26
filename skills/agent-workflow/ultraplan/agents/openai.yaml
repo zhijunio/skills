@@ -1,4 +1,4 @@
 interface:
   display_name: "Ultraplan"
-  short_description: "Ask exhaustive planning questions"
-  default_prompt: "Use $ultraplan to interrogate this idea deeply and produce a precise implementation plan."
+  short_description: "Plan work, draft PRs, or save a phased plan"
+  default_prompt: "Use $ultraplan to draft a PR description before planning implementation."

@@ -1,11 +1,38 @@
 ---
 name: unsmell
-description: Finds and fixes maintainability problems across a whole codebase or a user-specified scope, with explicit support for TypeScript type safety. Removes duplication, code smells, excessive complexity, poor composition, oversized files, confusing names, dead code, weak boundaries, type hacks, unsafe assertions, suppressed errors, and inconsistent patterns. Use when the user says "unsmell", requests codebase cleanup or refactoring, asks to remove duplication or smells, or wants a targeted area made simpler, safer, and more maintainable.
+description: "Improve maintainability without changing behavior. Use for cleanup, deduplication, import cycles, heavy dependencies, file splitting, module organization, or shorter paths. For layout requests, propose a map before editing."
 ---
 
 # Unsmell
 
-Improve maintainability without changing intended behavior. Work across the full repository unless the user names a target; when a target is given, modify only that scope and the minimum dependency edges required to keep it working.
+## File and folder layout
+
+For splitting, regrouping, moves, or shorter paths, use [file layout](references/file-layout.md) instead of general cleanup.
+Start from the requested path or relevant current changes. Ask if the scope remains unclear.
+Default to a read-only map. Apply moves only on explicit request.
+
+- For splits, check [file splitting](references/split-files.md), [organization](references/organization-model.md),
+  [split criteria](references/split-heuristics.md), and [examples](references/examples.md).
+- For renames, check [short paths](references/short-paths.md) and the [naming model](references/layout-model.md).
+
+## General cleanup
+
+Improve maintainability without changing intended behavior. For general cleanup, work across the full repository unless the user names a target; when a target is given, modify only that scope and the minimum dependency edges required to keep it working.
+
+## Select the scope
+
+For a general cleanup, use the workflow below. For a specific request, use
+only the matching procedure and the shared safety rules. A request for
+analysis alone permits no edits.
+
+- **Deduplicate.** Follow [deduplication](references/deduplication.md) to
+  consolidate repeated logic, types, schemas, UI, or tests. Check
+  [when to keep separate copies](references/when-not-to.md) and
+  [where the shared rule belongs](references/ssot-placement.md).
+- **Untangle imports.** Follow [dependency analysis](references/dependency-graph.md)
+  for cycles, unwanted imports, or large transitive dependencies. Use
+  [detection methods](references/detection.md) and [dependency patterns](references/patterns.md).
+  Compare the same entry point before and after an authorized fix.
 
 ## Core Rules
 

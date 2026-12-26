@@ -1,4 +1,4 @@
 interface:
   display_name: "TanStack Start"
-  short_description: "Build TanStack Start RC apps from current docs"
-  default_prompt: "Use $tanstack-start to build, review, migrate, or debug this TanStack Start app against current documentation and the npm latest @tanstack/react-start line."
+  short_description: "TanStack Start development and architecture reviews"
+  default_prompt: "Use $tanstack-start to review the TanStack Start architecture for file routes, page folders, and feature ownership."

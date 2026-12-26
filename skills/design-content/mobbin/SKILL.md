@@ -11,6 +11,8 @@ Use **Mobbin MCP** as the only primary source of design inspiration for UI/UX pa
 
 ## Workflow
 
+Use the [source map](references/source-map.md) to locate official Mobbin documentation when needed. Check the live MCP schema before calling a tool.
+
 1. **Confirm Mobbin MCP** — Discover the Mobbin MCP server and its tools. If the server is missing, unauthorized (`needsAuth`), or errors, stop UI invention and follow [mcp-setup.md](references/mcp-setup.md). Authenticate when required; do not proceed on memory.
 2. **Frame the design question** — Product surface, platform (`ios` | `web`), user job, constraints (brand, density, a11y), and whether you need a single screen, a multi-step flow, or a marketing/site section. Ask only the clarifying questions that change search intent.
 3. **Search with the right tool** — Follow [search-playbook.md](references/search-playbook.md):

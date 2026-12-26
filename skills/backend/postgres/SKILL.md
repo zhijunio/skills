@@ -1,6 +1,11 @@
 ---
 name: postgres
-description: "Design, query, tune, migrate, review, and operate PostgreSQL 18 (18.6 stable; 19 in beta) from TypeScript apps. Use for schema design and types (uuidv7(), identity vs serial, timestamptz, numeric, jsonb, enums vs lookup tables, generated columns virtual/stored, text vs varchar), constraints (CHECK, FK, EXCLUDE, WITHOUT OVERLAPS, NOT VALID), index choice (btree, partial, expression, covering INCLUDE, GIN, GiST, BRIN, multicolumn order, skip scan), EXPLAIN (ANALYZE, BUFFERS), pg_stat_statements, slow-query triage, N+1, keyset vs offset pagination, upsert/MERGE/RETURNING, transactions, isolation levels, 40001/40P01 retries, locks, deadlocks, FOR UPDATE SKIP LOCKED queues, advisory locks, zero-downtime migrations (lock levels, CREATE INDEX CONCURRENTLY, NOT VALID + VALIDATE, lock_timeout, backfills, expand/contract), full-text search, pg_trgm, pgvector, pg_cron, partitioning, row-level security, roles and least privilege, PgBouncer transaction mode, serverless pooling, VACUUM/autovacuum/bloat/wraparound, pg_dump, PITR/WAL archiving/pgBackRest, streaming and logical replication, and the postgres.js, node-postgres (pg), and Bun.SQL clients (Drizzle named only as a library)."
+description: >-
+  Design, query, tune, migrate, or operate PostgreSQL (Postgres) for TypeScript
+  apps. Use for schemas, constraints, indexes, EXPLAIN ANALYZE, slow queries,
+  transactions, locks, deadlocks, safe migrations, row-level security, and
+  pooling. Also use for full-text search, pgvector, partitioning, VACUUM, backups,
+  replication, PgBouncer, postgres.js, node-postgres (pg), and Bun.SQL.
 ---
 
 # PostgreSQL

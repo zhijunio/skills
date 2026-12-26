@@ -1,6 +1,11 @@
 ---
 name: threejs
-description: "Build, review, debug, optimize, migrate, teach, or plan Three.js r186 (npm three@0.186.x) 3D web graphics with current docs and a full usage guide. Use for three, THREE.Scene/PerspectiveCamera/WebGLRenderer, WebGPURenderer, three/webgpu, three/tsl, three/addons, TSL (Three Shading Language), NodeMaterial, Fn, uniform, compute shaders, instancedArray, RenderPipeline (ex PostProcessing), EffectComposer, UnrealBloomPass, BufferGeometry, InstancedMesh, BatchedMesh, LOD, MeshStandardMaterial/MeshPhysicalMaterial, ShaderMaterial, textures, colorSpace, tone mapping, PMREMGenerator, HDRLoader, lights and shadows, GLTFLoader with DRACO/Meshopt/KTX2, AnimationMixer, Timer (replaces Clock), Raycaster, OrbitControls, WebXR, dispose(), renderer.info, @types/three, Vite bundling, React Three Fiber/drei interop, r17x to r186 migration (Clock, RGBELoader, PCFSoftShadowMap, renderAsync), and the ecosystem: @react-three/fiber, drei, @react-three/postprocessing, postprocessing, @react-three/rapier, @react-three/xr, uikit, three-stdlib, three-mesh-bvh, gltf-transform, gltfjsx, troika-three-text, three-gpu-pathtracer, camera-controls, Rapier."
+description: >-
+  Build, debug, teach, or optimize 3D web graphics with Three.js (three). Use for
+  WebGLRenderer, WebGPURenderer, three/tsl shaders, materials, lighting, shadows,
+  textures, geometry, glTF loading, animation, controls, picking, and WebXR. Also
+  use for postprocessing, instancing, memory cleanup, React Three Fiber, drei, and
+  Three.js upgrades.
 ---
 
 # Three.js

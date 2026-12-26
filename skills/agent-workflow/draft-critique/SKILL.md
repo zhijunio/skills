@@ -1,9 +1,6 @@
 ---
 name: draft-critique
 description: 在用户或其他技能明确调用草稿质疑时，用多种独立方法审读已有草稿或决策，并提出一版可逐项采纳的修订。适用于需要挑战第一版的设计文档、开发计划、章节或聊天中的具体选择。
-license: MIT
-metadata:
-  version: "0.0.1"
 ---
 
 # 草稿质疑
