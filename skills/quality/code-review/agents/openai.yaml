@@ -1,6 +1,6 @@
 interface:
   display_name: "代码评审"
-  short_description: "评审代码和变更风险，核对调用方、边界行为、验证证据与覆盖范围"
+  short_description: "评审代码和变更风险，核验实际结果，评估测试价值与覆盖范围"
   default_prompt: "用 $code-review 核查当前改动的回归风险，列出已确认的问题和待验证项。"
 policy:
   allow_implicit_invocation: true

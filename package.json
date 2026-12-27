@@ -1,0 +1,16 @@
+{
+  "name": "personal-skill-catalog",
+  "private": true,
+  "scripts": {
+    "import": "bun scripts/skills.ts import",
+    "check": "bun scripts/skills.ts check",
+    "sync": "bun scripts/skills.ts sync",
+    "backup": "bun scripts/skills.ts backup",
+    "recover": "bun scripts/skills.ts recover",
+    "resolve": "bun scripts/skills.ts resolve",
+    "activate": "bun scripts/skills.ts activate",
+    "restore": "bun scripts/skills.ts restore",
+    "doctor": "bun scripts/skills.ts doctor",
+    "validate": "bun scripts/skills.ts validate"
+  }
+}

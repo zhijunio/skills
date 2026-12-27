@@ -11,6 +11,9 @@ the topic only from the request or its supplied context. Use requested `techniqu
 present. Follow the relevant mode in [SKILL.md](../SKILL.md#choose-the-next-step).
 Skip interactive questions. Record missing information in `open_questions`. For interviews, list unresolved choices and proposed answers separately. Never accept recommendations for the user.
 
+For draft critique, put numbered revisions and their evidence in `recommendations`.
+Leave disputed decisions in `open_questions`. Never apply revisions or save a critique session in this mode.
+
 Apply the same read-only rules. For roundtables, summarize role disagreements in `options`. Never update group settings or memory in this mode. Only an explicit `artifacts` request for `html`,
 `intent`, or both permits files. Use [finalize.md](finalize.md) for paths and
 content. Never open a browser. If blocked, create no files.

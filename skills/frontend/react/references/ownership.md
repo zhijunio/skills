@@ -9,7 +9,7 @@ For each piece of state and each server interaction, pick **one owner**: the low
 | Ephemeral UI (open, hover, draft text used only locally) | The leaf that renders the control | Parent layout must change from it |
 | Form field values | Form subtree | Parent must submit or gate on validity *and* cannot use form APIs/slots |
 | Selection shared by siblings (e.g. list + detail chrome) | Nearest common parent or narrow store | — |
-| Server entity data | Leaf `useQuery` (or equivalent) keyed by id | Exception list in `SKILL.md` |
+| Server entity data | Leaf `useQuery` (or equivalent) keyed by id | See [when to lift data ownership](component-boundaries.md#when-hoisting-is-correct) |
 
 Prefer **pushing state down** when only one subtree cares. Prefer **lifting** only when two consumers must stay in sync from one source of truth.
 

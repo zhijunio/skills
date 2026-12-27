@@ -1,4 +1,4 @@
 interface:
   display_name: "Brainstorm"
-  short_description: "Explore ideas, run interviews, or host a roundtable"
+  short_description: "Explore ideas, critique drafts, or host a roundtable"
   default_prompt: "Use $brainstorm to explore this idea, test it, or host a roundtable with different perspectives."

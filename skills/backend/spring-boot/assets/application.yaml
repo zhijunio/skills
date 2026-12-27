@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: "{appName}"
+  main:
+    keep-alive: true
+  threads:
+    virtual:
+      enabled: true
+  data:
+    web:
+      pageable:
+        default-page-size: 20
+        max-page-size: 100
+  # Add this configuration only when the project uses spring-boot-docker-compose.
+  docker:
+    compose:
+      lifecycle-management: start-and-stop
+  # Add this configuration only when the project uses JPA.
+  jpa:
+    open-in-view: false
+
+springdoc:
+  api-docs:
+    enabled: ${SPRINGDOC_ENABLED:false}
+  swagger-ui:
+    enabled: ${SPRINGDOC_ENABLED:false}
+  packages-to-scan:
+    - "{packageName}"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true

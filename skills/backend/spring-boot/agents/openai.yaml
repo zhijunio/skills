@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spring Boot Development"
+  short_description: "Build, debug and migrate Spring Boot 4 applications"
+  default_prompt: "Use $spring-boot to implement this Spring Boot requirement, follow the project's conventions, and verify its behavior."

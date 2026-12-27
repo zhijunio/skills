@@ -32,3 +32,7 @@ __pycache__/
 tmp/
 temp/
 .temp/
+
+# Private imports, checkout history and activation records
+/.library/
+/.agents/skills/

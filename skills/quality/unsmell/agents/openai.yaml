@@ -1,4 +1,4 @@
 interface:
   display_name: "Unsmell"
-  short_description: "Clean up code, untangle imports, or plan file moves"
+  short_description: "Clean up code, plan moves, or audit legacy paths"
   default_prompt: "Use $unsmell to propose a file layout without changing behavior or editing files."

@@ -1,9 +1,17 @@
 ---
 name: unsmell
-description: "Improve maintainability without changing behavior. Use for cleanup, deduplication, import cycles, heavy dependencies, file splitting, module organization, or shorter paths. For layout requests, propose a map before editing."
+description: "Improve maintainability without changing behavior. Use for cleanup, deduplication, import cycles, heavy dependencies, file splitting, module organization, or shorter paths. Audit or retire legacy paths, deprecated APIs, compatibility shims, and migration fallbacks on explicit request. Propose layout changes before editing."
 ---
 
 # Unsmell
+
+## Legacy paths
+
+Only for explicit legacy cleanup or audit requests, follow [legacy removal](references/legacy-removal.md).
+Check [legacy patterns](references/legacy-patterns.md) and the [removal checklist](references/removal-checklist.md).
+Explain each path’s purpose, consumers, replacement, and risks. An audit ends with findings.
+Keep active rollback paths. Obtain separate approval for breaking changes.
+A general cleanup request does not authorize retiring compatibility paths.
 
 ## File and folder layout
 

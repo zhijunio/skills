@@ -1,0 +1,54 @@
+catalogs:
+  - skills
+  - optional
+local:
+  knowledge-notes: ~/Documents/brain/.agents/skills/knowledge-notes
+  bookmark-save: ~/Documents/brain/.agents/skills/bookmark-save
+  java-interview-coach: ~/Documents/brain/.agents/skills/java-interview-coach
+scenarios:
+  common:
+    skills: []
+  java:
+    files: [pom.xml, build.gradle, build.gradle.kts]
+    skills: []
+  spring-boot-4:
+    extends: [java]
+    skills: [spring-boot]
+  frontend:
+    files: [vite.config.ts, vite.config.js, next.config.js, next.config.ts, angular.json]
+    packages: [vue, next, nuxt, svelte, "@angular/core", vite]
+    skills: [design]
+  react:
+    packages: [react]
+    skills: [react]
+  fullstack:
+    extends: [java, frontend]
+    skills: [technical-design, playwright]
+  backend:
+    extends: [elysia, drizzle-orm, bullmq]
+  elysia:
+    packages: [elysia]
+    skills: [elysia]
+  drizzle-orm:
+    packages: [drizzle-orm]
+    skills: [drizzle-orm]
+  bullmq:
+    packages: [bullmq]
+    skills: [bullmq]
+  database:
+    skills: [postgres, redis, drizzle-orm]
+  review:
+    skills: [code-review]
+  writing:
+    skills: [copywriting]
+  research:
+    skills: [research]
+  brain:
+    skills: [knowledge-notes]
+  ui:
+    extends: [frontend]
+    skills: [impeccable, oil-ui]
+  prototype:
+    skills: ["external:design"]
+  media:
+    skills: [remotion, threejs, codex-image-gen]

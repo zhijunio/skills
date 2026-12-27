@@ -2,24 +2,42 @@
 
 ## Scope
 
-This repo stores harness-neutral agent skills under `skills/<category>/<skill-name>/`.
+This repo stores harness-neutral agent skills in two catalogs. Both use `<category>/<skill-name>/SKILL.md`.
 
-Current categories:
+Default categories under `skills/`
 
-`agent-workflow`, `quality`, `frontend`, `tanstack`, `backend`, `tooling`, `web-data`, `ai-media`, `design-content`, `product`
+`agent-workflow`, `quality`, `backend`, `frontend`, `tooling`, `design-content`
 
-The human-facing catalog and install guide is [README.md](README.md). Keep it aligned with the 111 skill entrypoints in this repo.
+Optional categories under `optional/`
+
+`media`, `web-data`, `product`, `backend`, `frontend`, `tanstack`, `design-content`, `tooling`
+
+Keep the 105 entrypoints in sync with their catalogs.
+- `skills/` contains 33 default skills. List them in [README.md](README.md) and [README.zh-CN.md](README.zh-CN.md).
+- `optional/` contains 72 optional skills. List them in [optional/README.md](optional/README.md). Link to that catalog once per main README.
 
 Only create or modify a skill when the user explicitly asks for that skill or approves the change. Preserve unrelated user changes.
 
 ## Commands
 
-- List skill entrypoints: `find skills -mindepth 3 -maxdepth 3 -name SKILL.md | sort`
-- List skills through the local CLI: `bunx skills add . --list`
-- Install one skill: `bunx skills add . --skill <skill-name>`
+- List both catalogs: `find skills optional -mindepth 3 -maxdepth 3 -name SKILL.md | sort`
+- List default skills: `bunx skills add . --list`
+- List optional skills: `bunx skills add ./optional --list`
+- Install one default skill: `bunx skills add . --skill <skill-name>`
+- Install one optional skill: `bunx skills add ./optional --skill <skill-name>`
 - Check changed-file whitespace: `git diff --check`
 
-This is a Markdown skill catalog. It has no app runtime, package manifest, build script, or E2E/integration test setup.
+The catalog uses Markdown. The optional local manager uses Bun without project dependencies.
+This repo has no app build or E2E or integration test setup.
+
+## Local skill management
+
+- Keep stack and task choices separate in `scenarios.yaml`. Use `bun run resolve auto --project <directory>`. Append a task when needed, as in `bun run resolve auto review --project <directory>`. An empty result is valid.
+- Run `bun run validate` for the catalog and `bun run doctor` for the local setup.
+- Preview imports, updates, backups, recovery, and link changes before using `--apply`. Never sync protected or app-managed skills.
+- Use `bun run backup` for private imports. Use `bun run recover <backup-directory>` in a new checkout. Use `restore` only for links.
+- Keep private imports, backups, and machine state under the ignored `.library/` directory. Do not publish these files.
+- Local imports and external paths do not count toward either public catalog.
 
 ## Communication (ASD-STE100)
 
@@ -61,9 +79,15 @@ Setups in this repo:
 
 - No E2E or integration setup. Do not add one without approval.
 
+## Completion evidence
+
+- Check the actual result before claiming a fix or completed task.
+- Report the relevant command and result, a test outcome, or a verifiable artifact. Omit sensitive data.
+- Mark unchecked claims as unverified. Explain any blocked checks.
+
 ## Skill Format
 
-- Keep each skill in `skills/<category>/<skill-name>/`.
+- Keep each skill in either `skills/<category>/<skill-name>/` or `optional/<category>/<skill-name>/`. Use a unique name across both catalogs.
 - Use lowercase letters, digits, and hyphens for category and skill directory names.
 - Require `SKILL.md` with `name` and `description` frontmatter. Do not add new frontmatter keys without approval.
 - Match `name` to the skill folder name.
@@ -87,7 +111,7 @@ Setups in this repo:
 ## Boundaries
 
 - Always preserve unrelated changes and use existing references, scripts, and assets.
-- Always update `README.md`, `skills-lock.json`, and this file when a change affects skill paths, names, counts, or install behavior.
+- Update the affected catalogs, `README.md`, `skills-lock.json`, and this file when paths, names, counts, or installation change.
 - Use `skills-lock.json` for installed dependencies. Do not list this catalog as a dependency of itself.
 - Always check frontmatter, linked paths, template markers, and `git diff --check` after changing a skill.
 - Ask first before adding a skill, changing a skill’s behavior, installing missing prerequisites, or changing the category scheme.
@@ -102,11 +126,13 @@ Setups in this repo:
 - Confirm linked `references/`, `scripts/`, and `assets/` paths exist.
 - Search for `TODO`, `[TODO]`, `Structuring This Skill`, and stale reference links.
 - Run `quick_validate.py <path-to-skill>` when a local validator exists.
-- Keep the README skill catalog and this file aligned with the directories under `skills/`.
+- Match each catalog to its directories and CLI listing. Check for missing or duplicate entries across both catalogs.
 
 ## Docs Index
 
 | Topic | Document |
 | --- | --- |
 | Human catalog and install guide | [README.md](README.md) |
-| Skill entrypoints | `skills/<category>/<skill-name>/SKILL.md` |
+| Optional catalog and install guide | [optional/README.md](optional/README.md) |
+| Default skill entrypoints | `skills/<category>/<skill-name>/SKILL.md` |
+| Optional skill entrypoints | `optional/<category>/<skill-name>/SKILL.md` |

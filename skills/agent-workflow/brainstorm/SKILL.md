@@ -1,6 +1,6 @@
 ---
 name: brainstorm
-description: Explore ideas, clarify requirements, compare options, test assumptions, run decision interviews, or host a multi-role roundtable. Use for brainstorming, managing role groups, and resuming idea sessions. Default to read-only discussion.
+description: Explore ideas, clarify requirements, compare options, test assumptions, run decision interviews, or host a multi-role roundtable. Use for brainstorming, managing role groups, and resuming idea sessions. Use draft critique only when explicitly requested for an existing draft or decision. Default to read-only discussion.
 ---
 
 # Brainstorm
@@ -38,6 +38,12 @@ check before asking. Follow one mode at a time. Skip steps the user has resolved
   Use [memory](references/party-memory.md) only when relevant. For authorized
   independent participants, see [subagents](references/mode-subagent.md)
   or [teams](references/mode-agent-team.md).
+- **Critique a draft.** Only for an explicit draft critique, 草稿质疑, or advanced elicitation request,
+  follow [draft review](references/draft-review.md). Identify the exact passage, evidence, and proposed revision.
+  Use the [method guide](references/methods.md) and [picker](scripts/pick_methods.py).
+  Without Python, read the [Chinese](assets/methods.csv) or [English](assets/methods.en.csv) catalog.
+  Give numbered suggestions in chat. Approval of a suggestion alone does not authorize a file edit.
+
 - **Test an idea.** For a specific claim, an attack or defense, or a request to
   find failure conditions, follow [pressure testing](references/challenge.md).
   Use [session storage](references/session.md) to save, resume, or view an HTML session.
@@ -80,7 +86,7 @@ continue resumes the last open point. It does not approve a proposal.
 
 ## Decide when to stop
 
-For a pressure test, roundtable, or interview, use that mode’s stopping rules.
+For a draft critique, pressure test, roundtable, or interview, use that mode’s stopping rules.
 When the user wants to compare, narrow, or choose, use
 [converge.md](references/converge.md). If they only want ideas, stop after
 delivery. If they ask to stop early, summarize what remains open.
